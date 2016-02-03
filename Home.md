@@ -4,8 +4,6 @@ For all the examples in this guide, put them on `functions.php`;
 
 **Table of Contents**
 
-1. Setting up your Theme
+1. Custom Post Type
 
-2. Custom Post Type
-
-3. Admin Menu
+1. Admin Menu
