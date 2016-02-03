@@ -18,6 +18,8 @@ Add a new top-level Admin menu.
 
 - `position` - Placement for the new menu. Keywords are: **below**, **above**, or **inside**.
 
+- `submenu` - List of links under this menu.
+
 **EXAMPLES**
 
 To reduce mistake done by your client, Hide the *Pages* menu and replace it with the following:
@@ -30,8 +32,8 @@ H::add_menu("Home", array(
   "icon" => "dashicons-admin-home",
   "position" => "below Posts",
   "submenu" => array(
-    array("About", "post.php?post=12&action=edit"),
-    array("Contact Us", "post.php?post=14&action=edit")
+    "About" => "post.php?post=12&action=edit",
+    "Contact Us" => "post.php?post=14&action=edit"
   )
 ));
 ```
