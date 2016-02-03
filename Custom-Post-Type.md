@@ -1,5 +1,3 @@
-## Custom Post Type
-
 ![Wordpress Custom Type](http://cdn.setyono.net/edge/wp-post-type.jpg)
 
     H::register_post_type( $name, <$args> )
