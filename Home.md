@@ -6,4 +6,4 @@ For all the examples in this guide, put them on `functions.php`;
 
 1. [Custom Post Type](Custom-Post-Type)
 
-1. Admin Menu
+1. [Admin Menu](Admin-Menu)
