@@ -2,18 +2,18 @@
 
     H::register_post_type( $name, <$args> )
 
-**$name** - Must be singular and lower-cased:
+`$name` - Must be singular and lower-cased:
 
     H::register_post_type( "product" );
     H::register_post_type( "event" );
 
 Optional arguments list:
 
-**icon** - Icon names are listed here [https://developer.wordpress.org/resource/dashicons/](https://developer.wordpress.org/resource/dashicons/).
+`icon` - Icon names are listed here [https://developer.wordpress.org/resource/dashicons/](https://developer.wordpress.org/resource/dashicons/).
 
-**taxonomy** - The custom taxonomy (category).
+`taxonomy` - The custom taxonomy (category).
 
-**columns** - Order of columns shown in admin panel. Possible values are: `title`, `author`, `date`, `thumbnail`, any custom field, and taxonomy.
+`columns` - Order of columns shown in admin panel. Possible values are: `title`, `author`, `date`, `thumbnail`, any custom field, and taxonomy.
 
 Example:
 
@@ -23,13 +23,11 @@ Example:
       "columns" => array("thumbnail", "title", "price^", "date")
     ) );
 
-### Advanced Arguments
+### Advanced Use
 
 **TAXONOMY**
 
-The taxonomy "category" is already set to Post, so we can't use it anymore.
-
-But there are many cases where we can't find better word than "category". Luckily, we got that covered:
+The word "category" is already used by **Posts**. So we can't use it on our own Post Type. But there are many cases where we can't find more fitting word. Luckily, we got that covered:
 
     ...
     "taxonomy" => array(
@@ -38,34 +36,11 @@ But there are many cases where we can't find better word than "category". Luckil
     )
     ...
 
-This way, the front text says "Category" but the one registered in database is "event_cat".
+This way, the front text says "Category" but the one registered is "event_cat".
 
 **COLUMNS**
 
 You can customize a column in any way you want by passing in a function.
-
-    ...
-    "columns" => array(
-      "thumbnail",
-      "title",
-      "price",
-      "discounted_price" => function($post, $fields) {
-        $discount = $fields["discount"];
-        $price = $fields["price"];
-
-        $total = ($price * $discount) / 100;
-        $saving = $price - $total;
-
-        return "Discounted price is " . $total . " - You save " . $saving;
-      }
-    )
-    ...
-
-**$post** - The Post data. You can call the title, content, etc.
-
-**$fields** - All the custom fields in Array format.
-
-If you like cleaner code, you can separate the function like this:
 
     ...
     "columns" => array(
@@ -85,3 +60,9 @@ If you like cleaner code, you can separate the function like this:
 
       return "Discounted price is " . $total . " - You save " . $saving;
     }
+
+Column Function parameter:
+
+`$post` - The Post data. You can call the title, content, etc.
+
+`$fields` - All the custom fields in Array format.
