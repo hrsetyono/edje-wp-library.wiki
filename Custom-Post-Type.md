@@ -13,7 +13,7 @@ Optional arguments list:
 
 `taxonomy` - The custom taxonomy (category).
 
-`columns` - Order of columns shown in admin panel. Possible values are: `title`, `author`, `date`, `thumbnail`, any custom field, and taxonomy.
+`columns` - Order of columns shown in admin panel. Possible values are: title, author, date, thumbnail, any custom field, and taxonomy.
 
 Example:
 
