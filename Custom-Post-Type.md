@@ -1,13 +1,8 @@
-![Wordpress Custom Type](http://cdn.setyono.net/edge/wp-post-type.jpg)
-
     H::register_post_type( $name, <$args> )
 
-`$name` - Must be singular and lower-cased:
+**PARAMETERS**
 
-    H::register_post_type( "product" );
-    H::register_post_type( "event" );
-
-Optional arguments list:
+`$name` - Must be singular and lower-cased like: "product", "event".
 
 `icon` - Icon names are listed here [https://developer.wordpress.org/resource/dashicons/](https://developer.wordpress.org/resource/dashicons/).
 
@@ -15,7 +10,7 @@ Optional arguments list:
 
 `columns` - Order of columns shown in admin panel. Possible values are: title, author, date, thumbnail, any custom field, and taxonomy.
 
-Example:
+**EXAMPLE**
 
     H::register_post_type( "product" , array(
       "icon" => "dashicons-cart",
