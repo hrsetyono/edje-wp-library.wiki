@@ -35,7 +35,7 @@ The word "category" is already used by **Posts**. So we can't use it on our own 
     )
     ...
 
-This way, the front text says "Category" while the registere "event_category".
+This way, the front text says "Category" while the word registered under WP is "event_category".
 
 ![Edje WordPress - Taxonomy with Category Label](http://cdn.setyono.net/edjewp/tx-category.jpg)
 
