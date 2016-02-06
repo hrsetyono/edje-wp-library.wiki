@@ -12,23 +12,27 @@ Add a new top-level Admin menu.
 
 **PARAMETERS**
 
+`$title` - The text that appear in the Menu.
+
+`$args` - List:
+
 - `slug` - The link that comes after `http://yoursite.com/wp-admin/...`
 
 - `icon` - Icon names are listed here https://developer.wordpress.org/resource/dashicons/.
 
-- `position` - Placement for the new menu. Keywords are: **below**, **above**, or **inside**.
+- `position` - Relative position for the menu. For example: "below Pages", will make this menu placed below Pages.
 
 - `submenu` - List of links under this menu.
 
 **EXAMPLES**
 
-To reduce mistake done by your client, Hide the *Pages* menu and replace it with the following:
+**Case**: To reduce mistake done by your client, Hide the *Pages* menu and replace it with the following:
 
 ```php
 H::remove_menu(array("Pages") );
 
-H::add_menu("Home", array(
-  "slug" => "post.php?post=10&action=edit", // the direct link to edit page
+H::add_menu("Pages", array(
+  "slug" => "post.php?post=10&action=edit", // direct link to a specific Edit page.
   "icon" => "dashicons-admin-home",
   "position" => "below Posts",
   "submenu" => array(
@@ -38,5 +42,4 @@ H::add_menu("Home", array(
 ));
 ```
 
-
-H::add_menu()
+![Edje WordPress - Customize Admin Menu Sidebar](http://cdn.setyono.net/edjewp/menu-custom.jpg)
