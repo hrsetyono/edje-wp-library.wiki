@@ -14,11 +14,13 @@
 
 **EXAMPLE**
 
+```php
     H::register_post_type( "product" , array(
       "icon" => "dashicons-cart",
       "taxonomy" => "brand",
       "columns" => array("thumbnail", "title", "price^", "date")
     ) );
+```
 
 Having the Caret (`^`) symbol allow that column to be sortable.
 
