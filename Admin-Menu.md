@@ -43,3 +43,22 @@ H::add_menu("Pages", array(
 ```
 
 ![Edje WordPress - Customize Admin Menu Sidebar](http://cdn.setyono.net/edjewp/menu-custom.jpg)
+
+## Add Admin Submenu
+
+    H::add_submenu($parent_title, $args);
+
+Add submenu to existing menu.
+
+**EXAMPLE**
+
+Instead of removing Pages like the example above, add shortcuts to its submenu:
+
+```php
+H::add_submenu("Pages", array(
+  "About" => "post.php?post=12&action=edit",
+  "Contact Us" => "post.php?post=14&action=edit"
+))
+```
+
+![Edje WordPress - Customize Admin Submenu](http://cdn.setyono.net/edjewp/menu-add-submenu.jpg)
