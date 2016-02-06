@@ -15,11 +15,11 @@
 **EXAMPLE**
 
 ```php
-    H::register_post_type( "product" , array(
-      "icon" => "dashicons-cart",
-      "taxonomy" => "brand",
-      "columns" => array("thumbnail", "title", "price^", "date")
-    ) );
+H::register_post_type( "product" , array(
+  "icon" => "dashicons-cart",
+  "taxonomy" => "brand",
+  "columns" => array("thumbnail", "title", "price^", "date")
+) );
 ```
 
 Having the Caret (`^`) symbol allow that column to be sortable.
@@ -32,12 +32,14 @@ Having the Caret (`^`) symbol allow that column to be sortable.
 
 The word "category" is already used by **Posts**. So we can't use it on our own Post Type. But there are many cases where we can't find more fitting word. Luckily, we got that covered:
 
-    ...
-    "taxonomy" => array(
-      "label" => "Category",
-      "slug" => "event_category"
-    )
-    ...
+```php
+  ...
+  "taxonomy" => array(
+    "label" => "Category",
+    "slug" => "event_category"
+  )
+  ...
+```
 
 This way, the front text says "Category" while the word registered under WP is "event_category".
 
@@ -47,24 +49,26 @@ This way, the front text says "Category" while the word registered under WP is "
 
 You can customize the content of column by passing in a function.
 
-    ...
-    "columns" => array(
-      "thumbnail",
-      "title",
-      "price",
-      "discount" => "show_discounted_price"
-    )
-    ...
+```php
+  ...
+  "columns" => array(
+    "thumbnail",
+    "title",
+    "price",
+    "discount" => "show_discounted_price"
+  )
+  ...
 
-    function show_discounted_price($post, $fields) {
-      $discount = (int) $fields["discount"];
-      $price = (int) $fields["price"];
+function show_discounted_price($post, $fields) {
+  $discount = (int) $fields["discount"];
+  $price = (int) $fields["price"];
 
-      $total = $price - ($price * $discount / 100);
-      $saving = $price - $total;
+  $total = $price - ($price * $discount / 100);
+  $saving = $price - $total;
 
-      return $discount . "% Discount - You save " . $saving;
-    }
+  return $discount . "% Discount - You save " . $saving;
+}
+```
 
 Column Function parameter:
 
