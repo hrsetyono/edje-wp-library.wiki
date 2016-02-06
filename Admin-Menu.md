@@ -24,31 +24,36 @@ Add a new top-level Admin menu.
 
 - `submenu` - List of links under this menu.
 
+- `counter` - Function that returns an integer. It is shown as circled number besides the menu title.
+
 **EXAMPLES**
 
-**Case**: To reduce mistake done by your client, Hide the *Pages* menu and replace it with the following:
+To reduce mistake done by your client, Hide the *Pages* menu and replace it with the following:
 
 ```php
 H::remove_menu(array("Pages") );
 
-H::add_menu("Pages", array(
+H::add_menu("Home", array(
   "slug" => "post.php?post=10&action=edit", // direct link to a specific Edit page.
   "icon" => "dashicons-admin-home",
   "position" => "below Posts",
   "submenu" => array(
     "About" => "post.php?post=12&action=edit",
     "Contact Us" => "post.php?post=14&action=edit"
-  )
+  ),
+  "counter" => function() {
+    return 5;
+  }
 ));
 ```
 
-![Edje WordPress - Customize Admin Menu Sidebar](http://cdn.setyono.net/edjewp/menu-custom.jpg)
+![Edje WordPress - Customize Admin Menu Sidebar](http://cdn.setyono.net/edjewp/menu-fully-custom.jpg)
 
 ## Add Admin Submenu
 
     H::add_submenu($parent_title, $args);
 
-Add submenu to existing menu.
+Add submenu to existing top-level menu.
 
 **EXAMPLE**
 
@@ -62,3 +67,27 @@ H::add_submenu("Pages", array(
 ```
 
 ![Edje WordPress - Customize Admin Submenu](http://cdn.setyono.net/edjewp/menu-add-submenu.jpg)
+
+## Add Menu Counter
+
+    H::add_menu_counter($title, $function);
+
+Add a number counter to existing top-level menu.
+
+**EXAMPLE**
+
+Add number of Post still in Draft besides the menu title.
+
+```php
+H::add_menu_counter("Posts", "count_draft_posts");
+
+function count_draft_posts() {
+  $posts = Timber::get_posts(array(
+    "post_type" => "post",
+    "post_status" => "draft"
+  ));
+  return count($posts);
+}
+```
+
+![Edje WordPress - Add Number counter on Admin Menu](http://cdn.setyono.net/edjewp/menu-counter.jpg)
