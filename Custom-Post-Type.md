@@ -4,11 +4,13 @@
 
 `$name` - Must be singular and lower-cased like: "product", "event".
 
-`icon` - Icon names are listed here [https://developer.wordpress.org/resource/dashicons/](https://developer.wordpress.org/resource/dashicons/).
+`$args` - List:
 
-`taxonomy` - The custom taxonomy (category).
+- `icon` - Icon names are listed here [https://developer.wordpress.org/resource/dashicons/](https://developer.wordpress.org/resource/dashicons/).
 
-`columns` - Order of columns shown in admin panel. Possible values are: title, author, date, thumbnail, any custom field, and taxonomy.
+- `taxonomy` - The custom taxonomy (category).
+
+- `columns` - Order of columns shown in admin panel. Possible values are: title, author, date, thumbnail, content, any custom field, and taxonomy.
 
 **EXAMPLE**
 
