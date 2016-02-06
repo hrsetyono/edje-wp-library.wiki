@@ -31,33 +31,35 @@ The word "category" is already used by **Posts**. So we can't use it on our own 
     ...
     "taxonomy" => array(
       "label" => "Category",
-      "slug" => "event_cat"
+      "slug" => "event_category"
     )
     ...
 
-This way, the front text says "Category" but the one registered is "event_cat".
+This way, the front text says "Category" while the registere "event_category".
+
+![Edje WordPress - Taxonomy with Category Label](http://cdn.setyono.net/edjewp/tx-category.jpg)
 
 **COLUMNS**
 
-You can customize a column in any way you want by passing in a function.
+You can customize the content of column by passing in a function.
 
     ...
     "columns" => array(
       "thumbnail",
       "title",
       "price",
-      "discounted_price" => "show_discounted_price"
+      "discount" => "show_discounted_price"
     )
     ...
 
     function show_discounted_price($post, $fields) {
-      $discount = $fields["discount"];
-      $price = $fields["price"];
+      $discount = (int) $fields["discount"];
+      $price = (int) $fields["price"];
 
-      $total = ($price * $discount) / 100;
+      $total = $price - ($price * $discount / 100);
       $saving = $price - $total;
 
-      return "Discounted price is " . $total . " - You save " . $saving;
+      return $discount . "% Discount - You save " . $saving;
     }
 
 Column Function parameter:
@@ -65,3 +67,5 @@ Column Function parameter:
 `$post` - The Post data. You can call the title, content, etc.
 
 `$fields` - All the custom fields in Array format.
+
+![Edje WordPress - Complex Column](http://cdn.setyono.net/edjewp/cpt-column.jpg)
