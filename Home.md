@@ -2,8 +2,9 @@ WordPress allows tons of customization, but it's painfully complicated. Edje WP 
 
 For all the examples in this guide, put them on `functions.php`;
 
-**Table of Contents**
+## Installation
 
-1. [Custom Post Type](Custom-Post-Type)
+1. Download the latest version from [here](https://github.com/hrsetyono/edje-wp/releases)
+1. Go to the directory of your WordPress project and unzip this to `wp-content/plugins/`.
 
-1. [Admin Menu](Admin-Menu)
+This plugin comes together with the WordPress template of [Edje Framework](https://github.com/hrsetyono/edje). You can view the starter template [here](https://github.com/hrsetyono/edje/tree/master/template/wordpress).
