@@ -8,9 +8,9 @@
 
 - `icon` - *(string)* Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
 
-- `taxonomy` - *(string)* Unique identifier for custom taxonomy. All lower case, separated with underscore.
+- `taxonomy` - *(string)* Unique name for custom taxonomy. All lower case, separated with underscore.
 
-- `columns` - *(array)* Order of columns shown in admin panel. Possible values are: title, author, date, thumbnail, content, any Custom Field, any Taxonomy, or a function that returns a string.
+- `columns` - *(array)* Order of columns shown in admin panel. Possible values are: title, author, date, thumbnail, content, any Custom Field, any Taxonomy (use the unique name), or a function that returns a string.
 
 **EXAMPLE**
 
@@ -42,7 +42,7 @@ The word "category" is already used by **Posts**. So we can't use it on our own 
   ...
 ```
 
-- `name` - The unique identifier.
+- `name` - The unique name for the taxonomy.
 
 - `label` - The text shown in Admin panel.
 
