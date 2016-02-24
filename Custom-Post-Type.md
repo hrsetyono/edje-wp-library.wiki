@@ -47,7 +47,8 @@ The word "category" is already used by **Posts**. So we can't use it on our own 
   ...
 ```
 
-- `name` - The unique name for the taxonomy.
+- `name` (string)  
+The unique name for the taxonomy.
 
 - `label` - The text shown in Admin panel.
 
@@ -82,10 +83,10 @@ function show_discounted_price($post, $fields) {
 
 Column Function parameter:
 
-`$post` - *(object)*  
+- `$post` - *(object)*  
 The Post data. You can call the post_title, post_content, etc.
 
-`$fields` - *(array)*  
+- `$fields` (array)
 All the custom fields in Array format.
 
 ![Edje WordPress - Complex Column](http://cdn.setyono.net/edjewp/cpt-column.jpg)
