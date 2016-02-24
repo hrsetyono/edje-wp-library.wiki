@@ -34,14 +34,21 @@ The word "category" is already used by **Posts**. So we can't use it on our own 
 
 ```php
   ...
-  "taxonomy" => array(
-    "label" => "Category",
-    "slug" => "event_category"
+  'taxonomy' => array(
+    'name' => 'event_category'
+    'label' => 'Category',
+    'slug' => 'ev'
   )
   ...
 ```
 
 This way, the front text says "Category" while the word registered under WP is "event_category".
+
+- `name` - The unique identifier for the taxonomy.
+
+- `label` - The text shown in Admin panel.
+
+- `slug` - (Optional) The base URL for single taxonomy page; If not specified, it will use the **name** value. Following the snippet above, our URL will be like `mysite.com/ev/indoor` and `mysite.com/ev/outdoor`.
 
 ![Edje WordPress - Taxonomy with Category Label](http://cdn.setyono.net/edjewp/tx-category.jpg)
 
