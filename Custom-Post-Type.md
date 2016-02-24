@@ -2,9 +2,9 @@
 
 **PARAMETERS**
 
-`$name` - Must be singular and lower-cased like: "product", "event".
+`$name` *(string)* - Must be singular and lower-case like: "product", "event".
 
-`$args` - List:
+`$args` *(array) (optional)*
 
 - `icon` - *(string) (optional)*  
 Icon names are listed here [https://developer.wordpress.org/resource/dashicons/](https://developer.wordpress.org/resource/dashicons/).
