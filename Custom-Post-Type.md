@@ -6,7 +6,8 @@
 
 `$args` - List:
 
-- `icon` - *(string) (optional)* Icon names are listed here [https://developer.wordpress.org/resource/dashicons/](https://developer.wordpress.org/resource/dashicons/).
+- `icon` - *(string) (optional)*  
+Icon names are listed here [https://developer.wordpress.org/resource/dashicons/](https://developer.wordpress.org/resource/dashicons/).
 
 - `taxonomy` - Unique identifier for custom taxonomy. All lower case, separated with underscore.
 
