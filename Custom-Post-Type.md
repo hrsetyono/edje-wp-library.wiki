@@ -3,7 +3,7 @@
 **PARAMETERS**
 
 `$name`  
-*(string)* Must be singular and lower-case like: "product", "event".
+  *(string)* Must be singular and lower-case like: "product", "event".
 
 `$args`  
   *(array) (optional)*
