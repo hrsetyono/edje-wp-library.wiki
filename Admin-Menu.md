@@ -25,7 +25,7 @@ The URL that comes after *yoursite.com/wp-admin/...*.
 Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
 
 - `position` (string)  
-Keyword to define the relative position of this menu. For example: "below Pages", will make this menu placed below Pages.
+Relative position of this menu. The keyword is *below / above* followed by an existing menu title. For example: "below Pages".
 
 - `submenu` (array)  
 List of links under this menu. It uses key-value pair format title-slug.
