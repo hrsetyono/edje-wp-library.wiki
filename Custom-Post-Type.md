@@ -8,9 +8,9 @@
 
 - `icon` - *(string)* Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
 
-- `taxonomy` - Unique identifier for custom taxonomy. All lower case, separated with underscore.
+- `taxonomy` - *(string)* Unique identifier for custom taxonomy. All lower case, separated with underscore.
 
-- `columns` - Order of columns shown in admin panel. Possible values are: title, author, date, thumbnail, content, any Custom Field, any Taxonomy, or a function that returns a string.
+- `columns` - *(array)* Order of columns shown in admin panel. Possible values are: title, author, date, thumbnail, content, any Custom Field, any Taxonomy, or a function that returns a string.
 
 **EXAMPLE**
 
