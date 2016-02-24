@@ -2,19 +2,19 @@
 
 **PARAMETERS**
 
-`$name` - *(string)*  
+`$name` (string)  
 Must be singular and lower-case like: "product", "event".
 
-`$args` - *(array) (optional)*  
+`$args` (array) (optional)  
 The available arguments are:
 
-- `icon` - *(string)*  
+- `icon` (string)  
 Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
 
-- `taxonomy` - *(string)*  
+- `taxonomy` (string)  
 Unique name for custom taxonomy. All lower case, separated with underscore.
 
-- `columns` - *(array)*  
+- `columns` (array)  
 Order of columns shown in admin panel. Possible values are: title, author, date, thumbnail, content, any Custom Field, any Taxonomy (use the unique name), or a function that returns a string.
 
 **EXAMPLE**
