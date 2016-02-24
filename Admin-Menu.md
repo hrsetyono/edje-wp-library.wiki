@@ -19,7 +19,7 @@ The text that appear in the Menu.
 Available list are:
 
 - `slug` (string)  
-The URL that comes after *http://yoursite.com/wp-admin/...*.
+The URL that comes after *yoursite.com/wp-admin/...*.
 
 - `icon` (string)  
 Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
@@ -28,7 +28,7 @@ Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/
 Keyword to define the relative position of this menu. For example: "below Pages", will make this menu placed below Pages.
 
 - `submenu` (array)  
-List of links under this menu.
+List of links under this menu. It uses key-value pair to define the title-slug.
 
 - `counter` (function)  
 Function that returns an integer. It is shown as circled number besides the menu title.
