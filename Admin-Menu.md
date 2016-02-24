@@ -28,7 +28,7 @@ Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/
 Keyword to define the relative position of this menu. For example: "below Pages", will make this menu placed below Pages.
 
 - `submenu` (array)  
-List of links under this menu. It uses key-value pair to define the title-slug.
+List of links under this menu. It uses key-value pair format title-slug.
 
 - `counter` (function)  
 Function that returns an integer. It is shown as circled number besides the menu title.
@@ -49,7 +49,7 @@ H::add_menu('Home', array(
     'Contact Us' => 'post.php?post=14&action=edit'
   ),
   'counter' => function() {
-    return 5;
+    return 5; // doesn't have any meaning, for showing only
   }
 ));
 ```
