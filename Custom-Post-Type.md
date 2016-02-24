@@ -83,7 +83,7 @@ function show_discounted_price($post, $fields) {
 
 Column Function parameter:
 
-- `$post` - *(object)*  
+- `$post` *(object)*  
 The Post data. You can call the post_title, post_content, etc.
 
 - `$fields` (array)
