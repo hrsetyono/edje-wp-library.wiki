@@ -86,7 +86,7 @@ Column Function parameter:
 - `$post` *(object)*  
 The Post data. You can call the post_title, post_content, etc.
 
-- `$fields` (array)
+- `$fields` (array)  
 All the custom fields in Array format.
 
 ![Edje WordPress - Complex Column](http://cdn.setyono.net/edjewp/cpt-column.jpg)
