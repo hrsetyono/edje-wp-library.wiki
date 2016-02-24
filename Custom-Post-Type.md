@@ -6,9 +6,9 @@
 
 `$args` - List:
 
-- `icon` - Icon names are listed here [https://developer.wordpress.org/resource/dashicons/](https://developer.wordpress.org/resource/dashicons/).
+- `icon` - *(string) (optional)* Icon names are listed here [https://developer.wordpress.org/resource/dashicons/](https://developer.wordpress.org/resource/dashicons/).
 
-- `taxonomy` - The custom taxonomy (category).
+- `taxonomy` - Unique identifier for custom taxonomy. All lower case, separated with underscore.
 
 - `columns` - Order of columns shown in admin panel. Possible values are: title, author, date, thumbnail, content, any custom field, and taxonomy.
 
@@ -42,7 +42,7 @@ The word "category" is already used by **Posts**. So we can't use it on our own 
   ...
 ```
 
-- `name` - The unique identifier for the taxonomy. All lower-case, use underscore if two or more words.
+- `name` - The unique identifier.
 
 - `label` - The text shown in Admin panel.
 
