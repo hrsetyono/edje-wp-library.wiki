@@ -50,9 +50,11 @@ The word "category" is already used by **Posts**. So we can't use it on our own 
 - `name` (string)  
 The unique name for the taxonomy.
 
-- `label` - The text shown in Admin panel.
+- `label` (string)  
+The text shown in Admin panel.
 
-- `slug` - (Optional) The base URL for single taxonomy page; If not specified, it will use the **name** value. Following the snippet above, our URL will be like `mysite.com/ev/indoor` and `mysite.com/ev/outdoor`.
+- `slug` (string)(optional)  
+The base URL for single taxonomy page. Defaults to **name** value. Following the snippet above, our URL will be like **mysite.com/ev/indoor** and **mysite.com/ev/outdoor**.
 
 ![Edje WordPress - Taxonomy with Category Label](http://cdn.setyono.net/edjewp/tx-category.jpg)
 
@@ -83,7 +85,7 @@ function show_discounted_price($post, $fields) {
 
 Column Function parameter:
 
-- `$post` *(object)*  
+- `$post` (object)  
 The Post data. You can call the post_title, post_content, etc.
 
 - `$fields` (array)  
