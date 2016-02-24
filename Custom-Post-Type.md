@@ -42,9 +42,7 @@ The word "category" is already used by **Posts**. So we can't use it on our own 
   ...
 ```
 
-This way, the front text says "Category" while the word registered under WP is "event_category".
-
-- `name` - The unique identifier for the taxonomy.
+- `name` - The unique identifier for the taxonomy. All lower-case, use underscore if two or more words.
 
 - `label` - The text shown in Admin panel.
 
