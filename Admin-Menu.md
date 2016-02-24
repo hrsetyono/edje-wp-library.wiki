@@ -1,6 +1,6 @@
 ### Remove Admin Menu
 
-    H::remove_menu(array("Comments", "Media") );
+    H::remove_menu(array('Comments', 'Media') );
 
 Remove top-level Admin menus by specifying the title (case sensitive).
 
@@ -12,36 +12,43 @@ Add a new top-level Admin menu.
 
 **PARAMETERS**
 
-`$title` - The text that appear in the Menu.
+`$title` (string)  
+The text that appear in the Menu.
 
-`$args` - List:
+`$args` (array)  
+Available list are:
 
-- `slug` - The link that comes after `http://yoursite.com/wp-admin/...`
+- `slug` (string)  
+The URL that comes after `http://yoursite.com/wp-admin/...`.
 
-- `icon` - Icon names are listed here https://developer.wordpress.org/resource/dashicons/.
+- `icon` (string)  
+Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
 
-- `position` - Relative position for the menu. For example: "below Pages", will make this menu placed below Pages.
+- `position` (string)  
+Keyword to define the relative position of this menu. For example: "below Pages", will make this menu placed below Pages.
 
-- `submenu` - List of links under this menu.
+- `submenu` (array)  
+List of links under this menu.
 
-- `counter` - Function that returns an integer. It is shown as circled number besides the menu title.
+- `counter` (function)  
+Function that returns an integer. It is shown as circled number besides the menu title.
 
 **EXAMPLES**
 
 To reduce mistake done by your client, Hide the *Pages* menu and replace it with the following:
 
 ```php
-H::remove_menu(array("Pages") );
+H::remove_menu(array('Pages') );
 
-H::add_menu("Home", array(
-  "slug" => "post.php?post=10&action=edit", // direct link to a specific Edit page.
-  "icon" => "dashicons-admin-home",
-  "position" => "below Posts",
-  "submenu" => array(
-    "About" => "post.php?post=12&action=edit",
-    "Contact Us" => "post.php?post=14&action=edit"
+H::add_menu('Home', array(
+  'slug' => 'post.php?post=10&action=edit', // direct link to a specific Edit page.
+  'icon' => 'dashicons-admin-home',
+  'position' => 'below Posts',
+  'submenu' => array(
+    'About' => 'post.php?post=12&action=edit',
+    'Contact Us' => 'post.php?post=14&action=edit'
   ),
-  "counter" => function() {
+  'counter' => function() {
     return 5;
   }
 ));
