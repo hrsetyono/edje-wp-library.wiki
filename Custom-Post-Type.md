@@ -56,22 +56,22 @@ You can customize the content of column by passing in a function.
 
 ```php
   ...
-  "columns" => array(
-    "thumbnail",
-    "title",
-    "price",
-    "discount" => "show_discounted_price"
+  'columns' => array(
+    'thumbnail',
+    'title',
+    'price',
+    'discount' => 'show_discounted_price'
   )
   ...
 
 function show_discounted_price($post, $fields) {
-  $discount = (int) $fields["discount"];
-  $price = (int) $fields["price"];
+  $discount = (int) $fields['discount'];
+  $price = (int) $fields['price'];
 
   $total = $price - ($price * $discount / 100);
   $saving = $price - $total;
 
-  return $discount . "% Discount - You save " . $saving;
+  return $discount . '% Discount - You save ' . $saving;
 }
 ```
 
