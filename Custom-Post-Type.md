@@ -82,8 +82,10 @@ function show_discounted_price($post, $fields) {
 
 Column Function parameter:
 
-`$post` - The Post data. You can call the title, content, etc.
+`$post` - *(object)*  
+The Post data. You can call the post_title, post_content, etc.
 
-`$fields` - All the custom fields in Array format.
+`$fields` - *(array)*  
+All the custom fields in Array format.
 
 ![Edje WordPress - Complex Column](http://cdn.setyono.net/edjewp/cpt-column.jpg)
