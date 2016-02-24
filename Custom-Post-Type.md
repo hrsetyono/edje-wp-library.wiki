@@ -53,8 +53,8 @@ The unique name for the taxonomy.
 - `label` (string)  
 The text shown in Admin panel.
 
-- `slug` (string)(optional)  
-The base URL for single taxonomy page. Defaults to **name** value. Following the snippet above, our URL will be like **mysite.com/ev/indoor** and **mysite.com/ev/outdoor**.
+- `slug` (string) (optional)  
+The base URL for single taxonomy page. Defaults to **name** value. Following the snippet above, our URL will be like *mysite.com/ev/indoor* and *mysite.com/ev/outdoor*.
 
 ![Edje WordPress - Taxonomy with Category Label](http://cdn.setyono.net/edjewp/tx-category.jpg)
 
