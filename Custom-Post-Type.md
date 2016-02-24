@@ -10,7 +10,7 @@
 
 - `taxonomy` - Unique identifier for custom taxonomy. All lower case, separated with underscore.
 
-- `columns` - Order of columns shown in admin panel. Possible values are: title, author, date, thumbnail, content, any custom field, and taxonomy.
+- `columns` - Order of columns shown in admin panel. Possible values are: title, author, date, thumbnail, content, any custom field, and any taxonomy.
 
 **EXAMPLE**
 
