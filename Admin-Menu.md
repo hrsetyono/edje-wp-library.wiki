@@ -25,10 +25,10 @@ The URL that comes after *yoursite.com/wp-admin/...*.
 Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
 
 - `position` (string)  
-Relative position of this menu. The keyword is *below / above* followed by an existing menu title. For example: "below Pages".
+Relative position of this menu. The keyword is **below / above** followed by an existing menu title. For example: "below Pages".
 
 - `submenu` (array)  
-List of links under this menu. It uses key-value pair format title-slug.
+List of links under this menu. The format is `title => slug`.
 
 - `counter` (function)  
 Function that returns an integer. It is shown as circled number besides the menu title.
@@ -49,7 +49,7 @@ H::add_menu('Home', array(
     'Contact Us' => 'post.php?post=14&action=edit'
   ),
   'counter' => function() {
-    return 5; // doesn't have any meaning, for showing only
+    return 5; // doesn't have any meaning, for showcase only
   }
 ));
 ```
