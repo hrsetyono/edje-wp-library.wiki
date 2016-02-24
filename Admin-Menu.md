@@ -19,7 +19,7 @@ The text that appear in the Menu.
 Available list are:
 
 - `slug` (string)  
-The URL that comes after `http://yoursite.com/wp-admin/...`.
+The URL that comes after *http://yoursite.com/wp-admin/...*.
 
 - `icon` (string)  
 Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
@@ -67,9 +67,9 @@ Add submenu to existing top-level menu.
 Instead of removing Pages like the example above, add shortcuts to its submenu:
 
 ```php
-H::add_submenu("Pages", array(
-  "About" => "post.php?post=12&action=edit",
-  "Contact Us" => "post.php?post=14&action=edit"
+H::add_submenu('Pages', array(
+  'About' => 'post.php?post=12&action=edit',
+  'Contact Us' => 'post.php?post=14&action=edit'
 ))
 ```
 
@@ -86,12 +86,12 @@ Add a number counter to existing top-level menu.
 Add number of Post still in Draft besides the menu title.
 
 ```php
-H::add_menu_counter("Posts", "count_draft_posts");
+H::add_menu_counter('Posts', 'count_draft_posts');
 
 function count_draft_posts() {
   $posts = Timber::get_posts(array(
-    "post_type" => "post",
-    "post_status" => "draft"
+    'post_type' => 'post',
+    'post_status' => 'draft'
   ));
   return count($posts);
 }
