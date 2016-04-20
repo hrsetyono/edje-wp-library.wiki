@@ -39,13 +39,14 @@ The columns list accepts keywords, custom field, and custom taxonomy.
 **COMPLEX CONTENT**
 
 ```php
-  ...
-  'columns' => array(
-    'thumbnail',
-    'title',
-    'price',
-    'discount' => 'show_discounted_price'
+H::register_columns('product', array(
+  'thumbnail',
+  'title',
+  'price',
+  'discount' => array(
+    'content' => 'show_discounted_price'
   )
+) );
   ...
 
 function show_discounted_price($post, $fields) {
