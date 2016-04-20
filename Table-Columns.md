@@ -78,3 +78,5 @@ All the custom fields in Array format.
 ```
 
 Icon names are [listed here](https://developer.wordpress.org/resource/dashicons/).
+
+![Edje WordPress - Icon on Column](http://cdn.setyono.net/edjewp/cpt-column-icon.jpg)
