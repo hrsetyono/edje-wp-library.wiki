@@ -40,9 +40,7 @@ The columns list accepts keywords, custom field, and custom taxonomy.
 
 ```php
 H::register_columns('product', array(
-  'thumbnail',
-  'title',
-  'price',
+  ...
   'discount' => array(
     'content' => 'show_discounted_price'
   )
@@ -70,7 +68,7 @@ All the custom fields in Array format.
 
 ![Edje WordPress - Complex Column](http://cdn.setyono.net/edjewp/cpt-column.jpg)
 
-**USE ICONS**
+**USING ICON IN HEADER**
 
 ```php
   ...
