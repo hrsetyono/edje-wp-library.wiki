@@ -69,3 +69,14 @@ The Post data. You can call the post_title, post_content, etc.
 All the custom fields in Array format.
 
 ![Edje WordPress - Complex Column](http://cdn.setyono.net/edjewp/cpt-column.jpg)
+
+**USE ICONS**
+
+```php
+  ...
+  'price' => array(
+    'icon' => 'dashicons-tag',
+  )
+```
+
+Icon names are [listed here](https://developer.wordpress.org/resource/dashicons/).
