@@ -15,7 +15,7 @@ Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/
 Unique name for custom taxonomy. All lower case, separated with underscore.
 
 - `columns` (array)  
-Order of columns shown in admin panel. Possible values are: title, author, date, thumbnail, content, any Custom Field, any Taxonomy (use the unique name), or a function that returns a string.
+Order of columns shown in admin panel. [Read here](Table-Columns) for details.
 
 **EXAMPLE**
 
@@ -57,38 +57,3 @@ The text shown in Admin panel.
 The base URL for single taxonomy page. Defaults to **name** value. Following the snippet above, our URL will be like *mysite.com/ev/indoor* and *mysite.com/ev/outdoor*.
 
 ![Edje WordPress - Taxonomy with Category Label](http://cdn.setyono.net/edjewp/tx-category.jpg)
-
-**COLUMNS**
-
-You can customize the content of column by passing in a function.
-
-```php
-  ...
-  'columns' => array(
-    'thumbnail',
-    'title',
-    'price',
-    'discount' => 'show_discounted_price'
-  )
-  ...
-
-function show_discounted_price($post, $fields) {
-  $discount = (int) $fields['discount'];
-  $price = (int) $fields['price'];
-
-  $total = $price - ($price * $discount / 100);
-  $saving = $price - $total;
-
-  return $discount . '% Discount - You save ' . $saving;
-}
-```
-
-Column Function parameter:
-
-- `$post` (object)  
-The Post data. You can call the post_title, post_content, etc.
-
-- `$fields` (array)  
-All the custom fields in Array format.
-
-![Edje WordPress - Complex Column](http://cdn.setyono.net/edjewp/cpt-column.jpg)
