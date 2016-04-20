@@ -32,12 +32,39 @@ H::register_columns(`product`, array(
 The columns list accepts keywords, custom field, and custom taxonomy.
 
 - The **keywords** are: `title`, `author`, `date`, `thumbnail`, `content`, and `comments`.
-- The **caret** (^) symbol at the end of `'price'` means that column can be clicked to be sorted asc/desc. By default, Title and Comments are sortable.
+- The **caret** (^) symbol at the end of 'price^` makes the column sortable asc/descendingly. By default, Title and Comments are sortable.
 
 ### Advanced Use
 
 **COMPLEX CONTENT**
 
 ```php
+  ...
+  'columns' => array(
+    'thumbnail',
+    'title',
+    'price',
+    'discount' => 'show_discounted_price'
+  )
+  ...
 
+function show_discounted_price($post, $fields) {
+  $discount = (int) $fields['discount'];
+  $price = (int) $fields['price'];
+
+  $total = $price - ($price * $discount / 100);
+  $saving = $price - $total;
+
+  return $discount . '% Discount - You save ' . $saving;
+}
 ```
+
+Column Function parameter:
+
+- `$post` (object)  
+The Post data. You can call the post_title, post_content, etc.
+
+- `$fields` (array)  
+All the custom fields in Array format.
+
+![Edje WordPress - Complex Column](http://cdn.setyono.net/edjewp/cpt-column.jpg)
