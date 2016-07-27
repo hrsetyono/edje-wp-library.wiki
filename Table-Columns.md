@@ -74,6 +74,10 @@ All the custom fields in Array format.
   ...
   'price' => array(
     'icon' => 'dashicons-tag',
+  ),
+  'discount' => array(
+    'icon' => 'dasicons-',
+    'content' => 'show_discounted_price' // a function
   )
 ```
 
