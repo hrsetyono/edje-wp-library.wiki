@@ -3,3 +3,5 @@
 1. [Custom Post Type](Custom-Post-Type)
 1. [Menu Sidebar](Menu-Sidebar)
 1. [Table Columns](Table-Columns)
+1. [Shortcodes](Shortcodes)
+1. [Timber / Twig Extension](Timber-Twig-Extension)
