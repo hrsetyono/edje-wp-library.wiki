@@ -7,6 +7,7 @@
 [/column]
 [column size="4"]
   ...
+[/column]
 [/row]
 ```
 
