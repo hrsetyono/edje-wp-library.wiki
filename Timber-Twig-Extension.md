@@ -6,5 +6,9 @@ We use [Timber](https://upstatement.com/timber/) for all of our theme developmen
 1. **date_ago** - Convert Date object into human friendly time like "x days ago" or "y hours ago".  
 `{{ post.post_date | date_ago }}`
 
-1. **methods** - Dump available functions of the object. Very useful because Timber's documentation is lacking.  
+These functions only available when WP_DEBUG is set to true in config:
+
+1. **dump** - Show all values of the object. `{{ post | dump }}`
+
+1. **methods** - Show all functions attached to the object. Very useful because Timber's documentation is lacking.  
 `{{ post | methods }}`
