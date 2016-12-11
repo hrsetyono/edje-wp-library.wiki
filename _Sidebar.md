@@ -5,3 +5,4 @@
 1. [Table Columns](Table-Columns)
 1. [Shortcodes](Shortcodes)
 1. [Timber / Twig Extension](Timber-Twig-Extension)
+1. [SEO Title and Description tag](SEO-Helper)
