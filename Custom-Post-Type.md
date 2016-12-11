@@ -27,8 +27,6 @@ H::register_post_type('product' , array(
 ) );
 ```
 
-Having the Caret (`^`) symbol allow that column to be sortable.
-
 ![Edje WordPress - Product Custom Post Type](http://cdn.setyono.net/edjewp/cpt-product.jpg)
 
 ### Advanced Use
