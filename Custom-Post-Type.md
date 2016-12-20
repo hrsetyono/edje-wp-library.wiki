@@ -17,6 +17,15 @@ Unique name for custom taxonomy. All lower case, separated with underscore.
 - `columns` (array)  
 Order of columns shown in admin panel. [Read here](Table-Columns) for details.
 
+- `sitemap` (bool)  
+Add this CPT to Jetpack's sitemap. *Default: false*
+
+- `rest_api` (bool)  
+Enable API call on this CPT. *Default: false*
+
+- `dashboard` (bool)  
+Add this CPT to Dashboard's At-a-Glance widget. *Default: true*
+
 **EXAMPLE**
 
 ```php
