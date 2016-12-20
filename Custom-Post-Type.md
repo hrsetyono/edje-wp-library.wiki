@@ -61,6 +61,8 @@ The unique name for the taxonomy.
 The text shown in Admin panel.
 
 - `slug` (string) (optional)  
-The base URL for single taxonomy page. Defaults to **name** value. Following the snippet above, our URL will be like *mysite.com/ev/indoor* and *mysite.com/ev/outdoor*.
+The base URL for taxonomy page, cannot be the same as CPT. *Default: same as name*. Following the snippet above, our URL will be like "mysite.com/ev/indoor". After setting this, you need to visit Settings > Permalink page to refresh the URL structure.
 
 ![Edje WordPress - Taxonomy with Category Label](http://cdn.setyono.net/edjewp/tx-category.jpg)
+
+
