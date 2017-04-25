@@ -20,9 +20,9 @@ Order of columns shown in admin panel. [Read here](Table-Columns) for details.
 - `supports` (array)
 Add various functionality to the Post Type. Available values are:  
 **comments**,  
-**page_attributes** (make CPT behaves like page),  
-**jetpack_sitemap** (list these CPT in sitemap),  
-**jetpack_api** (allow edit via wordpress.com)
+**page-attributes** (make CPT behaves like page),  
+**jetpack-sitemap** (list these CPT in sitemap),  
+**jetpack-api** (allow edit via wordpress.com)
 
 
 - `rest_api` (bool)  
