@@ -6,7 +6,7 @@
 Must be singular and lower-case like: "product", "event".
 
 `$args` (array) (optional)  
-The available arguments are:
+Available arguments are:
 
 - `icon` (string)  
 Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
@@ -17,8 +17,13 @@ Unique name for custom taxonomy. All lower case, separated with underscore.
 - `columns` (array)  
 Order of columns shown in admin panel. [Read here](Table-Columns) for details.
 
-- `sitemap` (bool)  
-Add this CPT to Jetpack's sitemap. *Default: false*
+- `supports` (array)
+Add various functionality to the Post Type. Available values are:  
+**comments**,  
+**page_attributes** (make CPT behaves like page),  
+**jetpack_sitemap** (list these CPT in sitemap),  
+**jetpack_api** (allow edit via wordpress.com)
+
 
 - `rest_api` (bool)  
 Enable API call on this CPT. *Default: false*
