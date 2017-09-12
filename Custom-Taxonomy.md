@@ -4,7 +4,7 @@
 
 `$post_type` (string) - Attached to which post type
 
-`$args` (array) - Available arguments are:
+`$args` (string / array) - Taxonomy name or Array of arguments:
 
 - `name` (string) - Unique name for the taxonomy. Singular and lowercase.
 
@@ -16,10 +16,18 @@
 
 Registering "BRAND" taxonomy to "PRODUCT" post type:
 
+**SIMPLE**
+
+```php
+H::register_taxonomy('product', 'brand');
+```
+
+**ADVANCED** - Label and slug can be different from name
+
 ```php
 H::register_taxonomy('product' , array(
   'name' => 'brand',
-  'label' => 'Brand',
+  'label' => 'Product Brand',
   'slug' => 'b'
 ) );
 ```
