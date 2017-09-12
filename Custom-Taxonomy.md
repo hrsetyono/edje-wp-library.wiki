@@ -24,6 +24,6 @@ H::register_taxonomy('product' , array(
 ) );
 ```
 
-After this, you need to visit Settings > Permalink to refresh the URL.
+**Note**: After this, you need to visit "Settings > Permalink" in WP Admin to refresh the URL.
 
 ![Edje WordPress - Product Custom Post Type](http://cdn.setyono.net/edjewp/cpt-product.jpg)
