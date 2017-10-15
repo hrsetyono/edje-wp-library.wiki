@@ -13,9 +13,9 @@
 - `supports` (array) - Add various functionality to the Post Type. Available values are:  
     - **comments**  
     - **revisions**  
-    - **page-attributes** - make CPT behaves like page    
-    - **jetpack-sitemap** - list these CPT in sitemap  
-    - **jetpack-api** - allow edit via wordpress.com  
+    - **page-attributes** - make CPT behaves like page (parent/child, can use template)
+    - **rest-api** - allow API call to this post type, enable editing via Jetpack too
+    - **jetpack-sitemap** - list these CPT in Jetpack's sitemap  
 
 ## EXAMPLE
 
