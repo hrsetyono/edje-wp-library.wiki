@@ -1,4 +1,4 @@
-    H::register_taxonomy( $post_type, <$args> )
+    H::register_taxonomy( $post_type, $args )
 
 ## PARAMETERS
 
