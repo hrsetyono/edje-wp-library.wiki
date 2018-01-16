@@ -16,6 +16,8 @@
     - **page-attributes** - make CPT behaves like page (parent/child, can use template)
     - **rest-api** - allow API call to this post type, enable editing via Jetpack too
     - **jetpack-sitemap** - list these CPT in Jetpack's sitemap  
+    - **hidden** - No single page view
+
 
 ## EXAMPLE
 
