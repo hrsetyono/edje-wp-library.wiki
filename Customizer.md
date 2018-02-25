@@ -27,7 +27,7 @@ get_option( 'head_code' );
 get_theme_mod( 'phone_no' );
 ```
 
-For more detail, check out the Wiki sidebar for more articles about this
+For more detail, check out the Wiki sidebar for more articles about this.
 
 ## Option VS Theme Mod
 
