@@ -76,6 +76,7 @@ There are two kind input types:
 Example with choices arguments:
 
 ```php
+...
 $c->add_theme_mod( 'site_font', 'select', array(
   'choices' => array(
     'arial' => 'Arial', // key-value pair
@@ -83,6 +84,7 @@ $c->add_theme_mod( 'site_font', 'select', array(
     'helvetica' => 'Helvetica',
   )
 ) );
+...
 ```
 
 **2. SPECIAL**
@@ -117,6 +119,7 @@ $c->add_theme_mod( 'products_per_page', 'number', array(
     'step' => 2
   ),
 ) );
+...
 ```
 
 ## Keep Value as Array
