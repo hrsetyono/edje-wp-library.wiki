@@ -1,3 +1,5 @@
+*(Since 0.7.0)*
+
 WP Customizer can be accessed from Appearance > Customize. If you have worked on this before, you know how complex it is.
 
 Here we provide a very simple way:
@@ -37,11 +39,11 @@ get_theme_mod( 'phone_no' );
 
 We have the following sections by default:
 
-- title_tagline (Site Identity)
-- static_front_page (Homepage Settings)
-- custom_css (Additional CSS)
+- **title_tagline** - Site Identity
+- **static_front_page** - Homepage Settings
+- **custom_css** - Additional CSS
 
-You can't add extra settings to "Menu" and "Widgets". The snippets below show how to add setting to "Site Identity".
+You can't add extra settings to "Menu" and "Widgets". The snippet below shows how to add setting to "Site Identity".
 
 ```php
 add_action( 'customize_register', 'add_header_settings' );
@@ -71,10 +73,10 @@ There are two kind input types:
 - hidden
 - date
 
-Extra arguments are passed as third parameter:
+Example with choices arguments:
 
 ```php
-$c->add_theme_mod( 'site_font', 'radio', array(
+$c->add_theme_mod( 'site_font', 'select', array(
   'choices' => array(
     'arial' => 'Arial', // key-value pair
     'open_sans' => 'Open Sans',
@@ -87,7 +89,35 @@ $c->add_theme_mod( 'site_font', 'radio', array(
 - image
 - color
 - upload
-- code_editor (followed by language like **'code_editor javascript'**. Available options: clike, css, diff, htmlmixed, http, javascript, jsx, markdown, gfm, nginx, php, sass, shell, sql, xml, and yaml).
+- code_editor (followed by language like `'code_editor javascript'`. Available options: clike, css, diff, htmlmixed, http, javascript, jsx, markdown, gfm, nginx, php, sass, shell, sql, xml, and yaml).
+
+## Extra Configuration
+
+Both `add_option` and `add_theme_mod` has **optional** third parameter for extra configuration.
+
+Available arguments are:
+
+- **label** (string) - By default it uses the slug and capitalize it.
+- **description** (string)
+- **priority** (int) - Order placement in the section. Top most is 0.
+- **choices** (array) - Key-value pair for select and radio.
+- **height**, **width** (int) - Only work on some types.
+- **input_attrs** (array) - HTML input attribute.
+
+```php
+...
+$c->add_theme_mod( 'products_per_page', 'number', array(
+  'label' => 'Products per Page',
+  'description' => 'Amount of products shown in a page',
+  'priority' => 0,
+  'input_attrs' => array(
+    'class' => 'input-large',
+    'max' => 20,
+    'min' => 8,
+    'step' => 2
+  ),
+) );
+```
 
 ## Keep Value as Array
 
