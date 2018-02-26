@@ -101,7 +101,7 @@ $c->add_theme_mod( 'site_font', 'select', array(
 
 Available arguments are:
 
-- **title** (string)
+- **title** (string) - By default it uses the slug and capitalize it.
 - **description** (string)
 - **priority** (int) - Placement order. The default value of existing sections are: title_tagline (20), colors (40), header_image (60), background_image (80), static_front_page (120).
 
