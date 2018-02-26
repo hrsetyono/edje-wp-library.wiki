@@ -42,8 +42,9 @@ We have the following sections by default:
 - **title_tagline** - Site Identity
 - **static_front_page** - Homepage Settings
 - **custom_css** - Additional CSS
-- **colors** - Colors (only if your theme supports [Custom Header](https://codex.wordpress.org/Custom_Headers) )
-- **header_image** - Header Image (only if your theme supports [Custom Header](https://codex.wordpress.org/Custom_Headers) )
+- **header_image** - Header Image (if your theme supports [Custom Header](https://codex.wordpress.org/Custom_Headers))
+- **background_image** - Background Image (if your theme supports [Custom Background](https://codex.wordpress.org/Custom_Backgrounds))
+- **colors** - Colors (if your theme supports either Custom Header or Custom Background)
 
 You can't add extra settings to "Menu" and "Widgets". The snippet below shows how to add setting to "Site Identity".
 
@@ -123,7 +124,7 @@ Available arguments are:
 
 - **label** (string) - By default it uses the slug and capitalize it.
 - **description** (string)
-- **priority** (int) - Order placement in the section. Top most is 0.
+- **priority** (int) - Placement order in the section. Top most is 0.
 - **choices** (array) - Key-value pair for select and radio.
 - **height**, **width** (int) - Only work on some types.
 - **input_attrs** (array) - HTML input attribute.
