@@ -42,6 +42,8 @@ We have the following sections by default:
 - **title_tagline** - Site Identity
 - **static_front_page** - Homepage Settings
 - **custom_css** - Additional CSS
+- **colors** - Colors (only if your theme supports [Custom Header](https://codex.wordpress.org/Custom_Headers) )
+- **header_image** - Header Image (only if your theme supports [Custom Header](https://codex.wordpress.org/Custom_Headers) )
 
 You can't add extra settings to "Menu" and "Widgets". The snippet below shows how to add setting to "Site Identity".
 
@@ -93,7 +95,17 @@ $c->add_theme_mod( 'site_font', 'select', array(
 - upload
 - code_editor (followed by language like `'code_editor javascript'`. Available options: clike, css, diff, htmlmixed, http, javascript, jsx, markdown, gfm, nginx, php, sass, shell, sql, xml, and yaml).
 
-## Extra Configuration
+## Extra Configuration - Section
+
+`add_section` has **optional** second parameter for extra configuration.
+
+Available arguments are:
+
+- **title** (string)
+- **description** (string)
+- **priority** (int) - Placement order. The default value of existing sections are: title_tagline (20), colors (40), header_image (60), background_image (80), static_front_page (120).
+
+## Extra Configuration - Setting
 
 Both `add_option` and `add_theme_mod` has **optional** third parameter for extra configuration.
 
