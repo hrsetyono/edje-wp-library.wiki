@@ -105,6 +105,16 @@ Available arguments are:
 - **description** (string)
 - **priority** (int) - Placement order. The default value of existing sections are: title_tagline (20), colors (40), header_image (60), background_image (80), static_front_page (120).
 
+```php
+...
+$c->add-section( 'header', array(
+  'title' => 'Header Config',
+  'description' => 'Handles all configuration for Navigation and <HEAD>',
+  'priority' => 10 // above "Site Identity"
+) );
+...
+```
+
 ## Extra Configuration - Setting
 
 Both `add_option` and `add_theme_mod` has **optional** third parameter for extra configuration.
