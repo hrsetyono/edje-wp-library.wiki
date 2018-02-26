@@ -72,6 +72,7 @@ $c->add_theme_mod( 'site_font', 'select', array(
 - image
 - color
 - upload
+- visual_editor
 - code_editor (followed by language like `'code_editor javascript'`. Available options: clike, css, diff, htmlmixed, http, javascript, jsx, markdown, gfm, nginx, php, sass, shell, sql, xml, and yaml).
 
 
