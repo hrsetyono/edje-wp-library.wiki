@@ -24,9 +24,9 @@ function add_header_settings( $wp_customize ) {
 To use it in your theme, simply call:
 
 ```php
-get_option( 'head_code' );
-// or
-get_theme_mod( 'phone_no' );
+get_option( 'head_code' );  // if you use add_option()
+
+get_theme_mod( 'phone_no' );  // if you use add_theme_mod()
 ```
 
 ## Option VS Theme Mod
