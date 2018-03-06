@@ -36,9 +36,9 @@ get_theme_mod( 'phone_no' );  // if you use add_theme_mod()
 **Theme mod** is bound to the theme. Value is not kept when theme is changed. Suitable for use in theme.
 
 
-## Control Types
+## Input Types
 
-There are two kind input types:
+There are two kind of input types:
 
 **1. STANDARD**
 
@@ -73,10 +73,7 @@ $c->add_theme_mod( 'site_font', 'select', array(
 - color
 - upload
 - visual_editor
-- code_editor (followed by language like `'code_editor javascript'`. Available options: clike, css, diff, htmlmixed, http, javascript, jsx, markdown, gfm, nginx, php, sass, shell, sql, xml, and yaml).
-
-
-***
+- code_editor (followed by language like `'code_editor javascript'`. Available language: clike, css, diff, htmlmixed, http, javascript, jsx, markdown, gfm, nginx, php, sass, shell, sql, xml, and yaml).
 
 
 ## Add to Existing Section
@@ -90,7 +87,9 @@ We have the following sections by default:
 - **background_image** - Background Image (if your theme supports [Custom Background](https://codex.wordpress.org/Custom_Backgrounds))
 - **colors** - Colors (if your theme supports either Custom Header or Custom Background)
 
-You can't add extra settings to "Menu" and "Widgets". The snippet below shows how to add setting to "Site Identity".
+You can't add extra settings to "Menu" and "Widgets".
+
+The snippet below shows how to add setting to "Site Identity" section:
 
 ```php
 add_action( 'customize_register', 'add_header_settings' );
@@ -104,9 +103,7 @@ function add_header_settings( $wp_customize ) {
 
 ## Extra Configuration - Section
 
-`add_section` has **optional** second parameter for extra configuration.
-
-Available arguments are:
+`add_section` has **optional** second parameter. Available arguments are:
 
 - **title** (string) - By default it uses the slug and capitalize it.
 - **description** (string)
@@ -124,16 +121,14 @@ $c->add-section( 'header', array(
 
 ## Extra Configuration - Setting
 
-Both `add_option` and `add_theme_mod` has **optional** third parameter for extra configuration.
-
-Available arguments are:
+Both `add_option` and `add_theme_mod` has **optional** third parameter. Available arguments are:
 
 - **label** (string) - By default it uses the slug and capitalize it.
 - **description** (string)
 - **priority** (int) - Placement order in the section. Top most is 0.
 - **choices** (array) - Key-value pair for select and radio.
 - **height**, **width** (int) - Only work on some types.
-- **input_attrs** (array) - HTML input attribute.
+- **input_attrs** (array) - HTML native attribute.
 
 ```php
 ...
@@ -153,7 +148,9 @@ $c->add_theme_mod( 'products_per_page', 'number', array(
 
 ## Keep Value as Array
 
-Simply use array notation on name of the setting:
+Each setting is saved as new row in wp_option table. To keep it clean, I prefer keeping all of my settings under one name.
+
+Simply use array notation like shown below:
 
 ```php
 ...
@@ -166,3 +163,19 @@ $c->add_theme_mod( 'edje[phone_no]', 'text' );
 $edje = get_theme_mod( 'edje' );
 echo $edje['background_color'];
 ```
+
+### Adding Pencil Icon (Edit Shortcut)
+
+![](http://cdn.setyono.net/edjewp/cust-sample-pencil.jpg)
+
+Clicking the pencil will automatically open the section where that setting is located.
+
+To add this, simply wrap the markup with ID selector of the same name.
+
+```twig
+<div id="phone_no">
+  {{ fn('get_theme_mod', 'phone_no) }}
+</div>
+```
+
+If the setting name is array notation like `edje[phone_no]`, the ID is `edje_phone_no`.
