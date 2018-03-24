@@ -70,6 +70,7 @@ $c->add_theme_mod( 'site_font', 'select', array(
 
 **2. SPECIAL**
 - image
+- cropped_image (Has option to crop image, [detail here](https://make.wordpress.org/core/2015/07/16/new-customizer-media-controls-in-4-3-and-4-2/))
 - color
 - upload
 - visual_editor
