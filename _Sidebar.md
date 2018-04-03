@@ -8,7 +8,7 @@
 1. [Timber / Twig Extension](Timber-Twig-Extension)
 1. [SEO Title and Description tag](SEO-Helper)
 
-**THEME CUSTOMIZER** NEW!!
+**THEME CUSTOMIZER** (NEW!!)
 
 1. [Intro](Customizer)
 1. [Section](Customizer--Section)
