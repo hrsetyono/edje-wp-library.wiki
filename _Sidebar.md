@@ -11,5 +11,5 @@
 **THEME CUSTOMIZER** (NEW!!)
 
 1. [Intro](Customizer)
-1. [Section](Customizer--Section)
-1. [Setting](Customizer--Setting)
+1. [Section](Customizer-Section)
+1. [Setting](Customizer-Setting)
