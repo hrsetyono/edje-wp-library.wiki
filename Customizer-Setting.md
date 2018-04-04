@@ -4,17 +4,19 @@ There are two kind of input types:
 
 **1. STANDARD**
 
-- text
-- checkbox
-- radio (require 'choices' argument)
-- select (require 'choices' argument)
-- textarea
-- dropdown-pages
-- email
-- url
-- number
-- hidden
-- date
+| Type | Information |
+| ---      | ---       |
+| text  | |
+| checkbox | |
+| radio  | require `choices` argument |
+| select  | require `choices` argument |
+| textarea | |
+| dropdown-pages | |
+| email | |
+| url | |
+| number | |
+| hidden | |
+| date | |
 
 Example with choices arguments:
 
@@ -31,12 +33,15 @@ $c->add_theme_mod( 'site_font', 'select', array(
 ```
 
 **2. SPECIAL**
-- image
-- cropped_image (Has option to crop image, [detail here](https://make.wordpress.org/core/2015/07/16/new-customizer-media-controls-in-4-3-and-4-2/))
-- color
-- upload
-- visual_editor
-- code_editor (followed by language like `'code_editor javascript'`. Available language: clike, css, diff, htmlmixed, http, javascript, jsx, markdown, gfm, nginx, php, sass, shell, sql, xml, and yaml).
+
+| Type | Information |
+| --- | --- |
+| image | |
+| cropped_image | Has option to crop image, [detail here](https://make.wordpress.org/core/2015/07/16/new-customizer-media-controls-in-4-3-and-4-2/) |
+| color | |
+| upload | |
+| visual_editor | |
+| code_editor | Followed by language like `'code_editor javascript'`. Available language: clike, css, diff, htmlmixed, http, javascript, jsx, markdown, gfm, nginx, php, sass, shell, sql, xml, and yaml). |
 
 
 ## Extra Configuration - Setting
