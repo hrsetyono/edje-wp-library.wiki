@@ -62,6 +62,8 @@ function show_discounted_price( $post, $fields ) {
 
 ## Using Icons as Title
 
+*(since 0.9.0)*
+
 ```php
 H::register_columns( 'product', array(
   ...
