@@ -1,53 +1,47 @@
-Showing important bits of information at Admin Table is great for User Experience. Thus, you should edit them to fit your needs.
-
     H::register_columns( $post_type, $list )
 
-**PARAMETERS**
+Showing important bits of information at Admin Table is great for User Experience.
 
-`$post_type` (string)  
-The Post Type's slug. You can change the columns in `post` or `page`.
+## Parameters
 
-`$list` (array)
-List of columns. See example for details.
+`$post_type` (string) - The Post Type's slug. You can also change existing columns in `post` and `page`.
 
-**EXAMPLE**
+`$list` (array) - It accepts keywords, custom field, custom taxonomy, and even function.
+
+- The **keywords** are: `title`, `author`, `date`, `thumbnail`, `content`, and `comments`.
+- You can append **caret** (^) symbol to make the column sortable. Title, Comments, and Date are sortable by default.
+- See advanced example below on how to use the Function.
+
+## Examples
 
 Normally, you set this when registering new Post Type like seen below:
 
 ```php
-H::register_post_type('product' , array(
+H::register_post_type( 'product' , array(
   'icon' => 'dashicons-cart',
-  'columns' => array('thumbnail', 'title', 'price^', 'date')
+  'columns' => array( 'thumbnail', 'title', 'price^', 'date' )
 ) );
 ```
 
-But you can also call this function separately:
+But you can also do it separately:
 
 ```php
-H::register_columns(`product`, array(
+H::register_columns( 'product', array(
   'thumbnail', 'title', 'price^', 'date'
 ) );
 ```
 
-The columns list accepts keywords, custom field, and custom taxonomy.
+## Advanced Examples
 
-- The **keywords** are: `title`, `author`, `date`, `thumbnail`, `content`, and `comments`.
-- The **caret** (^) symbol at the end of 'price^` makes the column sortable asc/descendingly. By default, Title and Comments are sortable.
-
-### Advanced Use
-
-**COMPLEX CONTENT**
+Let's say we have "discount" field stored as percentage. We want to show the final price and the saving:
 
 ```php
-H::register_columns('product', array(
+H::register_columns( 'product', array(
   ...
-  'discount' => array(
-    'content' => 'show_discounted_price'
-  )
+  'discount' => 'show_discounted_price'
 ) );
-  ...
 
-function show_discounted_price($post, $fields) {
+function show_discounted_price( $post, $fields ) { 
   $discount = (int) $fields['discount'];
   $price = (int) $fields['price'];
 
@@ -58,27 +52,22 @@ function show_discounted_price($post, $fields) {
 }
 ```
 
-Column Function parameter:
+**PARAMETER for Column Function**
 
-- `$post` (object)  
-The Post data. You can call the post_title, post_content, etc.
+`$post` (WP_Post) - The Post data. 
 
-- `$fields` (array)  
-All the custom fields in Array format.
+`$fields` (array) - All the custom fields in Key-value format.
 
 ![Edje WordPress - Complex Column](http://cdn.setyono.net/edjewp/cpt-column.jpg)
 
-**USING ICON IN HEADER**
+## Using Icons as Title
 
 ```php
+H::register_columns( 'product', array(
   ...
-  'price' => array(
-    'icon' => 'dashicons-tag',
-  ),
-  'discount' => array(
-    'icon' => 'dashicons-cart',
-    'content' => 'show_discounted_price' // a function
-  )
+  'price #dashicons-tag',
+  'discount #dashicons-cart' => 'show_discounted_price'
+) );
 ```
 
 Icon names are [listed here](https://developer.wordpress.org/resource/dashicons/).
