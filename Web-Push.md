@@ -1,5 +1,4 @@
-**NOTICE: You need to install [WP-EDJE-WEB-PUSH](https://github.com/hrsetyono/wp-edje-web-push) Plugin to use this feature.
-**
+**NOTICE: You need to install [WP-EDJE-WEB-PUSH](https://github.com/hrsetyono/wp-edje-web-push) Plugin to use this feature.**
 
 Turn your WordPress installation into Web Push server.
 
