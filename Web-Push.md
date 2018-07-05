@@ -6,7 +6,7 @@
 
 Turn your WordPress installation into Web Push server.
 
-This add-on **DOES NOT** turn your WordPress front-end to allow Push Messaging. It's here to complement Mobile / Web Apps that are pulling data from your WordPress.
+This add-on **DOES NOT** turn your WordPress front-end to accept Push Messaging. It's here to complement Mobile / Web Apps that are pulling data from your WordPress.
 
 ## Requirement
 
