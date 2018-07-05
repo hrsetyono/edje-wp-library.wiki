@@ -14,7 +14,7 @@
 1. [Section](Customizer-Section)
 1. [Setting](Customizer-Setting)
 
-**WEB PUSH** (NEW!!))
+**WEB PUSH** (NEW!!)
 
 1. [Installation](Web-Push)
 1. [Sending Push Message](Sending-Push-Message)
