@@ -4,7 +4,7 @@
 
 `$name` (string) - Unique name of the post type. Singular and lowercase like: "product", "event".
 
-`$args` (array) (optional) - Available arguments are:
+`$args` (array) - *Optional* - Available arguments are:
 
 - `icon` (string) - Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
 
