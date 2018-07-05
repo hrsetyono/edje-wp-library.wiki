@@ -60,3 +60,9 @@ var_dump( getenv('FCM_PUBLIC_KEY') );
 
 If it returns `false`, it's not set yet.
 
+-----
+
+### Read Next
+
+1. [Setup your App](Setup-Your-App)
+1. [Sending Push Message](Sending-Push-Message)
