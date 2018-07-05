@@ -8,8 +8,14 @@
 1. [Timber / Twig Extension](Timber-Twig-Extension)
 1. [SEO Title and Description tag](SEO-Helper)
 
-**THEME CUSTOMIZER** (NEW!!)
+**THEME CUSTOMIZER**
 
 1. [Intro](Customizer)
 1. [Section](Customizer-Section)
 1. [Setting](Customizer-Setting)
+
+**WEB PUSH** (NEW!!))
+
+1. [Installation](Web-Push)
+1. [Sending Push Message](Sending-Push-Message)
+1. [Creating a Web App](Creating-a-Web-App)
