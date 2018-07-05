@@ -12,15 +12,24 @@
 
 ## Example
 
-Send a push message after publishing a Post.
+Send a push message after publishing a Post:
 
 ```php
 add_action( 'publish_post', 'after_publish_notify_users', 10, 2 );
 
 function after_publish_notify_users( $id, $post ) {
-  H::send_push( array(
+  $payload = array(
     'title' => $post->post_title,
     'body' => $post->post_excerpt,
-  ) );
+  );
+  H::send_push( $payload );
 }
+```
+
+Or if you only want to send to Author of the post: (only works if the Author already allow subscription)
+
+```php
+...
+H::send_push( $payload, $post->post_author );
+...
 ```
