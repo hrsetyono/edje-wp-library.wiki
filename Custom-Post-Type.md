@@ -8,7 +8,7 @@
 
 - `icon` (string) - Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
 
-- `columns` (array) - Order of columns shown in admin panel. [Read here](Table-Columns) for details.
+- `columns` (array) - Order of columns shown in admin panel. [Read more](Table-Columns).
 
 - `supports` (array) - Add various functionality to the Post Type. Available values are:  
     - **comments**  
