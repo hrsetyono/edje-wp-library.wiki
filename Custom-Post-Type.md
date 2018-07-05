@@ -32,3 +32,5 @@ H::register_post_type('product' , array(
 ```
 
 ![Edje WordPress - Product Custom Post Type](http://cdn.setyono.net/edjewp/cpt-product.jpg)
+
+**Note**: In the picture above, we also added "Brand" custom taxonomy. [Read more](Custom-Taxonomy)
