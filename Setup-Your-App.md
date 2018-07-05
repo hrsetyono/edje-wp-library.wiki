@@ -6,6 +6,8 @@
 
 This guide will be based on Codelab tutorial. Visit here to see [their code](https://github.com/GoogleChromeLabs/web-push-codelab).
 
+## Setup
+
 First, take a look at this [line](https://github.com/GoogleChromeLabs/web-push-codelab/blob/master/completed/08-push-subscription-change/scripts/main.js#L64). That's the function called whenever we subscribe a client. This is where we set our connection to our WordPress server.
 
 ```js
