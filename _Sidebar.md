@@ -17,5 +17,5 @@
 **WEB PUSH** (NEW!!)
 
 1. [Installation](Web-Push)
+1. [Setup your App](Setup-Your-App)
 1. [Sending Push Message](Sending-Push-Message)
-1. [Creating a Web App](Creating-a-Web-App)
