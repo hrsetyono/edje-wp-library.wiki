@@ -21,6 +21,8 @@
 
 ## Example
 
+Create a product post type
+
 ```php
 H::register_post_type('product' , array(
   'icon' => 'dashicons-cart',
@@ -28,7 +30,5 @@ H::register_post_type('product' , array(
   'supports' => array('comments', 'revisions')
 ) );
 ```
-
-**Note**: [Read here](Custom-Taxonomy) to know about adding Taxonomy. In example above, we added "Brand" to help categorize our product.
 
 ![Edje WordPress - Product Custom Post Type](http://cdn.setyono.net/edjewp/cpt-product.jpg)
