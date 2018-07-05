@@ -4,7 +4,7 @@
 
 `$post_type` (string) - Attached to which post type
 
-`$args` (mixed) - Taxonomy name or Array of arguments:
+`$args` (string/array) - Taxonomy name or Array of arguments:
 
 - `name` (string) - Unique name for the taxonomy. Singular and lowercase.
 
