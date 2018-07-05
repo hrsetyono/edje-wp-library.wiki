@@ -25,13 +25,13 @@ This add-on **DOES NOT** turn your WordPress front-end to allow Push Messaging. 
 
 You need to create Environment variables for FCM_PUBLIC_KEY and FCM_PRIVATE_KEY.
 
-The method depends on the hosting. Go ask the support team on how to do it.
+The method depends on the hosting. Go ask the support team on how to do it. I'm using Webfaction host and [here's how](https://community.webfaction.com/questions/21709/how-do-you-set-environment-variable-in-php).
 
 **LOCAL TESTING**
 
 In Windows using WAMP or XAMPP, you need to create Virtual Host and then open `httpd-vhost.conf` (in WAMP, it's found in `/bin/apache/apache.XXX/conf/extra/...`).
 
-Then add `SetEnv VAR_NAME value` in the virtual host you're using like this:
+Then add `SetEnv VAR_NAME value` in the virtual host you're using like below AND Restart your server.
 
 ```
 <VirtualHost *:80>
@@ -47,3 +47,14 @@ Then add `SetEnv VAR_NAME value` in the virtual host you're using like this:
   SetEnv FCM_PRIVATE_KEY 123456abcdefg
 </VirtualHost>
 ```
+
+To test whether the variable is set or not, simply add:
+
+```php
+// inside functions.php
+
+var_dump( getenv('FCM_PUBLIC_KEY') );
+```
+
+If it returns `false`, it's not set yet.
+
