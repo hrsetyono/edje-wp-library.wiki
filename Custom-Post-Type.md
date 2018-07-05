@@ -19,7 +19,7 @@
     - **hidden** - No single page view
 
 
-## EXAMPLE
+## Example
 
 ```php
 H::register_post_type('product' , array(
