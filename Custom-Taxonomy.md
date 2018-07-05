@@ -1,6 +1,6 @@
     H::register_taxonomy( $post_type, $args )
 
-## PARAMETERS
+## Parameters
 
 `$post_type` (string) - Attached to which post type
 
@@ -10,9 +10,9 @@
 
 - `label` (string) - Text shown in admin panel. Singular and Titleize.
 
-- `slug` (string) (optional) - Base URL for taxonomy page, cannot be the same as existing post type. *Default: same as name*.
+- `slug` (string) - *Optional* - Base URL for taxonomy page, cannot be the same as existing post type. (Default: same as name)
 
-- `supports` (array) (optional) - Additional feature, available args are:
+- `supports` (array) - *Optional* - Additional feature, available args are:
 
     - `rest-api` - allow API call to this taxonomy
 
