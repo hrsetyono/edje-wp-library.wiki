@@ -1,12 +1,20 @@
-**NOTICE: You need to install [WP-EDJE-WEB-PUSH](https://github.com/hrsetyono/wp-edje-web-push) Plugin to use this feature.**
+### NOTICE: You need to install [WP-EDJE-WEB-PUSH](https://github.com/hrsetyono/wp-edje-web-push) Plugin to use this feature.
+
+-----
 
 Turn your WordPress installation into Web Push server.
 
 This add-on **DOES NOT** turn your WordPress front-end to allow Push Messaging. It's here to complement Mobile / Web Apps that are pulling data from your WordPress.
 
+## Requirement
+
+- PHP version 7.0+
+- WP Edje 0.9.0+
+- WordPress version 4.9.6+
+
 ## Setup Push Server
 
-1. Register at [Firebase](https://firebase.google.com/) which is a service that can handle our messaging.
+1. Register at [Firebase](https://firebase.google.com/) which is a service that can relay our messaging.
 1. Create a project, name it anything.
 1. Go to "Project Setting" by clicking the gear-icon at the sidebar.
 1. Go to "Cloud Messaging" tab, scroll down to see "Web configuration".
@@ -27,13 +35,13 @@ Then add `SetEnv VAR_NAME value` in the virtual host you're using like this:
 
 ```
 <VirtualHost *:80>
-	ServerName mysite.test
-	DocumentRoot "c:/users/your_name/documents/mysite"
-	<Directory  "c:/users/your_name/documents/mysite/">
-		Options Indexes FollowSymLinks MultiViews
-		AllowOverride All
-		Require local
-	</Directory>
+  ServerName mysite.test
+  DocumentRoot "c:/users/your_name/documents/mysite"
+  <Directory  "c:/users/your_name/documents/mysite/">
+    Options Indexes FollowSymLinks MultiViews
+    AllowOverride All
+    Require local
+  </Directory>
 
   SetEnv FCM_PUBLIC_KEY abcdefg123456abcdefg123456
   SetEnv FCM_PRIVATE_KEY 123456abcdefg
