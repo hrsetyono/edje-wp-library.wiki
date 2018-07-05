@@ -33,7 +33,7 @@ body.topic = 'vip';
 ...
 ```
 
-Same goes with User ID if you're using the [Authentication API](https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/) for your app
+Same goes with User ID if you're using the [Authentication API](https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/) for your app:
 
 ```js
 ...
