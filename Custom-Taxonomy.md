@@ -16,7 +16,7 @@
 
     - `rest-api` - allow API call to this taxonomy
 
-## EXAMPLE
+## Example
 
 Registering "BRAND" taxonomy to "PRODUCT" post type:
 
