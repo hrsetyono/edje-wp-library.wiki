@@ -1,6 +1,6 @@
     H::register_post_type( $name, <$args> )
 
-## PARAMETERS
+## Parameters
 
 `$name` (string) - Unique name of the post type. Singular and lowercase like: "product", "event".
 
