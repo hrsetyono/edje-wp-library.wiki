@@ -16,7 +16,7 @@ function updateSubscriptionOnServer( subscription ) {
 
   var body = JSON.stringify( subscription );
 
-  fetch( 'https://yoursite.com/wp-json/h/v0/subscribe_push', {
+  fetch( 'https://yoursite.com/wp-json/h/v0/subscribe', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
