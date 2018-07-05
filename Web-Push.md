@@ -1,0 +1,42 @@
+**NOTICE: You need to install [WP-EDJE-WEB-PUSH](https://github.com/hrsetyono/wp-edje-web-push) Plugin to use this feature.
+**
+
+Turn your WordPress installation into Web Push server.
+
+This add-on **DOES NOT** turn your WordPress front-end to allow Push Messaging. It's here to complement Mobile / Web Apps that are pulling data from your WordPress.
+
+## Setup Push Server
+
+1. Register at [Firebase](https://firebase.google.com/) which is a service that can handle our messaging.
+1. Create a project, name it anything.
+1. Go to "Project Setting" by clicking the gear-icon at the sidebar.
+1. Go to "Cloud Messaging" tab, scroll down to see "Web configuration".
+1. You will see a Key pair there. That's your **FCM_PUBLIC_KEY**.
+1. Hover the key and click the triple-dot menu, click "Show private key". That's your **FCM_PRIVATE_KEY**.
+
+## Setup PHP Server
+
+You need to create Environment variables for FCM_PUBLIC_KEY and FCM_PRIVATE_KEY.
+
+The method depends on the hosting. Go ask the support team on how to do it.
+
+**LOCAL TESTING**
+
+In Windows using WAMP or XAMPP, you need to create Virtual Host and then open `httpd-vhost.conf` (in WAMP, it's found in `/bin/apache/apache.XXX/conf/extra/...`).
+
+Then add `SetEnv VAR_NAME value` in the virtual host you're using like this:
+
+```
+<VirtualHost *:80>
+	ServerName mysite.test
+	DocumentRoot "c:/users/your_name/documents/mysite"
+	<Directory  "c:/users/your_name/documents/mysite/">
+		Options Indexes FollowSymLinks MultiViews
+		AllowOverride All
+		Require local
+	</Directory>
+
+  SetEnv FCM_PUBLIC_KEY abcdefg123456abcdefg123456
+  SetEnv FCM_PRIVATE_KEY 123456abcdefg
+</VirtualHost>
+```
