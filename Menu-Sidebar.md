@@ -1,45 +1,42 @@
-### Remove Admin Menu
+## Remove Admin Menu
 
-    H::remove_menu(array('Comments', 'Media') );
-
-Remove top-level Admin menus by specifying the title (case sensitive).
-
-### Add Admin Menu
-
-    H::add_menu($title, $args);
-
-Add a new top-level Admin menu.
+    H::remove_menu( $titles );
 
 **PARAMETERS**
 
-`$title` (string)  
-The text that appear in the Menu.
+`$titles` (array) - Array of the menu titles (case sensitive).
 
-`$args` (array)  
-Available list are:
-
-- `slug` (string)  
-The URL that comes after *yoursite.com/wp-admin/...*.
-
-- `icon` (string)  
-Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
-
-- `position` (string)  
-Relative position of this menu. The keyword is **below / above** followed by an existing menu title. For example: "below Pages".
-
-- `submenu` (array)  
-List of links under this menu. The format is `title => slug`.
-
-- `counter` (function)  
-Function that returns an integer. It is shown as circled number besides the menu title.
-
-**EXAMPLES**
-
-To reduce mistake done by your client, Hide the *Pages* menu and replace it with the following:
+**EXAMPLE**
 
 ```php
-H::remove_menu(array('Pages') );
+H::remove_menu( array('Comments', 'Tools') );
+```
 
+## Add Admin Menu
+
+    H::add_menu( $title, $args );
+
+**PARAMETERS**
+
+`$title` (string)  - The text that appear in the Menu.
+
+`$args` (array) - Available list are:
+
+- `slug` (string) - The URL that comes after *yoursite.com/wp-admin/...*.
+
+- `icon` (string)  - Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
+
+- `position` (string) - Relative position of this menu. The keyword is **below / above** followed by an existing menu title. For example: "below Pages".
+
+- `submenu` (array) - List of links under this menu. The format is `title => slug`.
+
+- `counter` (function) - Function that returns an integer. It is shown as circled number besides the menu title.
+
+**EXAMPLE**
+
+Create a shortcut to edit your main pages:
+
+```php
 H::add_menu('Home', array(
   'slug' => 'post.php?post=10&action=edit', // direct link to a specific Edit page.
   'icon' => 'dashicons-admin-home',
@@ -58,13 +55,17 @@ H::add_menu('Home', array(
 
 ## Add Admin Submenu
 
-    H::add_submenu($parent_title, $args);
+    H::add_submenu( $parent_title, $menu_items );
 
-Add submenu to existing top-level menu.
+**PARAMETERS**
+
+`$parent_title` (string) - The title of the parent (case sensitive).
+
+`$menu_items` (array) - Key-value pair for Title and Permalink.
 
 **EXAMPLE**
 
-Instead of removing Pages like the example above, add shortcuts to its submenu:
+Combine the shortcut with the original "Pages"
 
 ```php
 H::add_submenu('Pages', array(
@@ -75,25 +76,29 @@ H::add_submenu('Pages', array(
 
 ![Edje WordPress - Customize Admin Submenu](http://cdn.setyono.net/edjewp/menu-add-submenu.jpg)
 
-## Add Menu Counter
+## Add Admin Menu Counter
 
-    H::add_menu_counter($title, $function);
+    H::add_menu_counter( $parent_title, $function );
 
-Add a number counter to existing top-level menu.
+**PARAMETERS**
+
+`$parent_title` (string) - The title to place this counter.
+
+`$function` (callable) - Calculate the number and should return integer.
 
 **EXAMPLE**
 
-Add number of Post still in Draft besides the menu title.
+Add number of posts that are still in "Draft".
 
 ```php
-H::add_menu_counter('Posts', 'count_draft_posts');
+H::add_menu_counter( 'Posts', 'count_draft_posts' );
 
 function count_draft_posts() {
   $posts = Timber::get_posts(array(
     'post_type' => 'post',
     'post_status' => 'draft'
   ));
-  return count($posts);
+  return count( $posts );
 }
 ```
 
