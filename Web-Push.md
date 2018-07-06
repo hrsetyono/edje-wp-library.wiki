@@ -1,15 +1,12 @@
 *(since 0.9.0)*
 
-### NOTICE: You need to install [WP-EDJE-WEB-PUSH](https://github.com/hrsetyono/wp-edje-web-push) Plugin to use this feature.
-
------
-
 Turn your WordPress installation into Web Push server.
 
 This add-on **DOES NOT** turn your WordPress front-end to accept Push Messaging. It's here to complement Mobile / Web Apps that are pulling data from your WordPress.
 
 ## Requirement
 
+- [Edje WebPush Addon](https://github.com/hrsetyono/wp-edje-web-push)
 - PHP version 7.0+
 - WP Edje 0.9.0+
 - WordPress version 4.9.6+
