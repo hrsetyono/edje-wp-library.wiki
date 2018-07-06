@@ -11,7 +11,7 @@ This **DOES NOT** turn your WordPress front-end to accept Push Messaging. It's h
 - WP Edje 0.9.0+
 - WordPress version 4.9.6+
 
-## Setup Push Server
+## (1/3) Setup Push Server
 
 1. Register at [Firebase](https://firebase.google.com/) which is a service that can relay our messaging.
 1. Create a project, name it anything.
@@ -20,7 +20,7 @@ This **DOES NOT** turn your WordPress front-end to accept Push Messaging. It's h
 1. You will see a Key pair there. That's your **FCM_PUBLIC_KEY**.
 1. Hover the key and click the triple-dot menu, click "Show private key". That's your **FCM_PRIVATE_KEY**.
 
-## Setup PHP Server
+## (2/3) Setup PHP Server
 
 You need to create Environment variables for FCM_PUBLIC_KEY and FCM_PRIVATE_KEY.
 
@@ -56,3 +56,15 @@ var_dump( getenv('FCM_PUBLIC_KEY') );
 ```
 
 If it returns `false`, it's not set yet.
+
+## (3/3) Setup your App
+
+Your app needs Service Worker. If you're not familiar with it, follow this tutorial by Google:
+
+- [Progressive Web App](https://www.udacity.com/course/intro-to-progressive-web-apps--ud811)
+- [Codelab Push Notification](https://developers.google.com/web/fundamentals/codelabs/push-notifications/)
+- [Offline Web App](https://www.udacity.com/course/offline-web-applications--ud899)
+
+Check out my [boilerplate](https://github.com/hrsetyono/boilerplate-handlebars-pwa), which is created by following the above tutorials.
+
+The Web Push codes are in `/assets/js/app-worker.js`. I used many helper functions there, you can find them in `/assets/js/helpers.js`
