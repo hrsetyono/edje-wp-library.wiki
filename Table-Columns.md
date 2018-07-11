@@ -101,4 +101,4 @@ H::add_column( 'product', array(
 
 `$post` (WP_Post) - The Post data. 
 
-`$fields` (array) - All custom fields gained from `get_post_custom()`. All the values are inside array, so you need to call `[0]`.
+`$fields` (array) - All custom fields gained from `get_post_custom()`. Weirdly, the values are inside array, so you need to call the first index with `[0]` just like example above.
