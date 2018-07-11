@@ -1,6 +1,6 @@
     H::register_columns( $post_type, $list )
 
-Add extra columns in the Posts listing table.
+Add extra columns in the Posts / CPT listing table.
 
 ## Parameters
 
