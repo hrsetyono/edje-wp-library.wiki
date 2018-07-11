@@ -1,21 +1,32 @@
     H::override_columns( $post_type, $list );
 
+Override columns in the Post / CPT listing table.
+
     H::add_column( $post_type, $arg );
 
-Override / Add columns in the Posts listing table.
+Add a column in the Post / CPT listing table.
 
 ## Parameters
 
+**OVERRIDE COLUMNS**
+
 `$post_type` (string) - Post type's slug.
 
-`$list` (array) - Columns list, it can contain:
+`$list` (array) - List of column names, it can contain:
 
 - Native WP keywords: `title`, `author`, `date`, `thumbnail`, `content`, and `comments`.
 - Taxonomy slug or ACF Custom Fields.
-- Function that returns the output.
+- Key-value pair. Key is the column name and Value is a callback that returns the output.
 
-- You can append **caret** (^) symbol to make the column sortable. Title, Comments, and Date are sortable by default.
-- See advanced example below on how to use the Function.
+**ADD COLUMN**
+
+`$post_type` (string)
+
+`$arg` (string / array) - A column name or configuration for the column. The parameters are:
+
+- `name` (string)
+- `content` (function) - Callback that returns the output.
+
 
 ## Examples
 
@@ -31,19 +42,39 @@ H::register_post_type( 'product' , array(
 But you can also do it separately:
 
 ```php
-H::register_columns( 'product', array(
+H::override_columns( 'product', array(
   'thumbnail', 'title', 'price^', 'date'
 ) );
 ```
 
-## Advanced Examples
-
-Let's say we have "discount" field stored as percentage. We want to show the final price and the saving:
+If you only want to append a column:
 
 ```php
-H::register_columns( 'product', array(
-  ...
-  'discount' => 'show_discounted_price'
+H::add_column( 'product', 'price^' );
+```
+
+## Special Symbols
+
+Notice the caret (^) symbol at the example above? We provide many configurations done by using symbols. They are:
+
+1. **Sortable** - Add caret (^) at the end of the column name. Example: `price^`.
+1. **Icon Header** - Replace column name with Icon [available here](https://developer.wordpress.org/resource/dashicons/#laptop). Example: `price #dashicons-tag`.
+1. **Positioning** - Place the new column at the right-side of this column. Only available for `H::add_column()`. Example: `price >title`.
+
+![Edje WordPress - Icon on Column](http://cdn.setyono.net/edjewp/cpt-column-icon.jpg)
+
+## Advanced Examples
+
+Let's say we have "discount" custom field stored as percentage. We want to show the final price and how much you save:
+
+![Edje WordPress - Complex Column](http://cdn.setyono.net/edjewp/cpt-column.jpg)
+
+```php
+H::override_columns( 'product', array(
+  'thumbnail',
+  'title',
+  'Discount' => 'show_discounted_price',
+  'date',
 ) );
 
 function show_discounted_price( $post, $fields ) { 
@@ -57,26 +88,17 @@ function show_discounted_price( $post, $fields ) {
 }
 ```
 
-**PARAMETER for Column Function**
+If you only want to append a column:
+
+```php
+H::add_column( 'product', array(
+  'name' => 'Discount',
+  'content' => 'show_discounted_price',
+) );
+```
+
+**PARAMETERS for Callback**
 
 `$post` (WP_Post) - The Post data. 
 
 `$fields` (array) - All the custom fields in Key-value format.
-
-![Edje WordPress - Complex Column](http://cdn.setyono.net/edjewp/cpt-column.jpg)
-
-## Using Icons as Title
-
-*(since 0.9.0)*
-
-```php
-H::register_columns( 'product', array(
-  ...
-  'price #dashicons-tag',
-  'discount #dashicons-cart' => 'show_discounted_price'
-) );
-```
-
-Icon names are [listed here](https://developer.wordpress.org/resource/dashicons/).
-
-![Edje WordPress - Icon on Column](http://cdn.setyono.net/edjewp/cpt-column-icon.jpg)
