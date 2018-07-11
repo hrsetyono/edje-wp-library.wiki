@@ -78,8 +78,8 @@ H::override_columns( 'product', array(
 ) );
 
 function show_discounted_price( $post, $fields ) { 
-  $discount = (int) $fields['discount'];
-  $price = (int) $fields['price'];
+  $discount = isset( $fields['discount'] ) ? $fields['discount'][0] : null;
+  $price = isset( $fields['price'] ) ? $fields['price'][0] : null;
 
   $total = $price - ($price * $discount / 100);
   $saving = $price - $total;
@@ -101,4 +101,4 @@ H::add_column( 'product', array(
 
 `$post` (WP_Post) - The Post data. 
 
-`$fields` (array) - All the custom fields in Key-value format.
+`$fields` (array) - All custom fields gained from `get_post_custom()`. All the values are inside array, so you need to call `[0]`.
