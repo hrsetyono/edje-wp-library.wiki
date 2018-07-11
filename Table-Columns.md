@@ -4,7 +4,7 @@ Add extra columns in the Posts / CPT listing table.
 
 ## Parameters
 
-`$post_type` (string) - The Post Type's slug. You can also change existing columns in `post` and `page`.
+`$post_type` (string) - Post type's slug.
 
 `$list` (array) - It accepts keywords, custom field, custom taxonomy, and even function.
 
