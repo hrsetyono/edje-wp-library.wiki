@@ -1,6 +1,6 @@
     H::register_columns( $post_type, $list )
 
-Showing important bits of information at Admin Table is great for User Experience.
+Add extra columns in the Posts listing table.
 
 ## Parameters
 
