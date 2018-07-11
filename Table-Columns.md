@@ -1,14 +1,19 @@
-    H::register_columns( $post_type, $list )
+    H::override_columns( $post_type, $list );
 
-Add extra columns in the Posts / CPT listing table.
+    H::add_column( $post_type, $arg );
+
+Override / Add columns in the Posts listing table.
 
 ## Parameters
 
 `$post_type` (string) - Post type's slug.
 
-`$list` (array) - It accepts keywords, custom field, custom taxonomy, and even function.
+`$list` (array) - Columns list, it can contain:
 
-- The **keywords** are: `title`, `author`, `date`, `thumbnail`, `content`, and `comments`.
+- Native WP keywords: `title`, `author`, `date`, `thumbnail`, `content`, and `comments`.
+- Taxonomy slug or ACF Custom Fields.
+- Function that returns the output.
+
 - You can append **caret** (^) symbol to make the column sortable. Title, Comments, and Date are sortable by default.
 - See advanced example below on how to use the Function.
 
