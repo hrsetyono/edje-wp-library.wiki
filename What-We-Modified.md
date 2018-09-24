@@ -31,13 +31,3 @@ These are all Behind-the-Scene improvement we did to your Wordpress site:
 
 - Added "Head & Footer Code" section.
 - Added "Site Color" in Side Identity section. This will be used as meta tag.
-
-## Shortcode
-
-Check out our [Shortcodes guide](https://github.com/hrsetyono/wp-edje/wiki/Shortcodes)
-
-## Twig Filter
-
-- Added `markdown` filter to compile Markdown text. Usage: `{{ my_content | markdown }}`.
-- When WP_DEBUG is active, enable `dump` filter to see what a variable contains.
-- When WP_DEBUG is active, enable `methods` filter to see all methods available in an object.
