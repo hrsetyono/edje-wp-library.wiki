@@ -34,7 +34,7 @@ These are all Behind-the-Scene improvement we did to your Wordpress site:
 
 ## Shortcode
 
-- Added `[row]` and `[column]` shortcode
+Check out our [Shortcodes guide](https://github.com/hrsetyono/wp-edje/wiki/Shortcodes)
 
 ## Twig Filter
 
