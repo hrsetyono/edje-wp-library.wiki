@@ -5,6 +5,11 @@ These are all Behind-the-Scene improvement we did to your Wordpress site:
 - Removed Wordpress logo at the top-left corner.
 - Removed mention of "Created with Wordpress" at the bottom-left corner.
 
+## Login Interface
+
+- Replace Wordpress logo with the yours that is uploaded in "Customizer > Site Identity".
+- When you enter wrong username or wrong password, it shows the same error message. Before, hacker can know if they get the username right.
+
 ## Visual Editor
 
 - Added maximum width (840px) to the text area of Visual Editor.
@@ -18,5 +23,21 @@ These are all Behind-the-Scene improvement we did to your Wordpress site:
 
 ## Jetpack
 
-- Removed the default Jetpack CSS.
+- Removed the default Jetpack CSS (including Sharing).
+- Added custom CSS and JS for Sharing.
 - Added `product` to Sitemap when WooCommerce is installed.
+
+## Customizer
+
+- Added "Head & Footer Code" section.
+- Added "Site Color" in Side Identity section. This will be used as meta tag.
+
+## Shortcode
+
+- Added `[row]` and `[column]` shortcode
+
+## Twig Filter
+
+- Added `markdown` filter to compile Markdown text. Usage: `{{ my_content | markdown }}`.
+- When WP_DEBUG is active, enable `dump` filter to see what a variable contains.
+- When WP_DEBUG is active, enable `methods` filter to see all methods available in an object.
