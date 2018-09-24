@@ -7,6 +7,7 @@
 1. [Shortcodes](Shortcodes)
 1. [Timber / Twig Extension](Timber-Twig-Extension)
 1. [SEO Title and Description tag](SEO-Helper)
+1. [What we Modified](What-We-Modified)
 
 **THEME CUSTOMIZER**
 
