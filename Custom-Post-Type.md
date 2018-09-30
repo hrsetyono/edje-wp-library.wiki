@@ -8,6 +8,8 @@
 
 - `icon` (string) - Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
 
+- `slug` (string) - The URL base of this CPT.
+
 - `columns` (array) - Order of columns shown in admin panel. [Read more](Table-Columns).
 
 - `supports` (array) - Add various functionality to the Post Type. Available values are:  
