@@ -33,7 +33,7 @@ function add_header_settings( $wp_customize ) {
 
 ```php
 ...
-$c->add-section( 'header', array(
+$c->add_section( 'header', array(
   'title' => 'Header Config',
   'description' => 'Handles all configuration for Navigation and <HEAD>',
   'priority' => 10 // above "Site Identity"
