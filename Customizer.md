@@ -5,8 +5,8 @@ WP Customizer can be accessed from Appearance > Customize. If you have worked on
 Here we provide a very simple way:
 
 ```php
-add_action( 'customize_register', 'add_header_settings' );
-function add_header_settings( $wp_customize ) {
+add_action( 'customize_register', 'my_customize_register' );
+function my_customize_register( $wp_customize ) {
   $c = H::customizer( $wp_customize ); // init the class
 
   $c->add_section( 'header' );
