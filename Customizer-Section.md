@@ -14,8 +14,9 @@ You can't add extra settings to "Menu" and "Widgets".
 The snippet below shows how to add setting to "Site Identity" section:
 
 ```php
-add_action( 'customize_register', 'add_header_settings' );
-function add_header_settings( $wp_customize ) {
+add_action( 'customize_register', 'my_customize_register' );
+
+function my_customize_register( $wp_customize ) {
   $c = H::customizer( $wp_customize );
 
   $c->set_section( 'title_tagline' ); // use set_section instead of add_section
