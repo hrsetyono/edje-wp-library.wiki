@@ -24,9 +24,9 @@ function my_customize_register( $wp_customize ) {
 }
 ```
 
-## Extra Configuration - Section
+## Extra Arguments
 
-`add_section` has **optional** second parameter. Available arguments are:
+Available arguments for `add_section` are:
 
 - **title** (string) - By default it uses the slug and capitalize it.
 - **description** (string)
