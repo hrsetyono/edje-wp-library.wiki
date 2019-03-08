@@ -1,6 +1,4 @@
-    H::register_post_type( $name, <$args> )
-
-## Parameters
+    H::register_post_type( $name, [$args] )
 
 `$name` (string) - Unique name of the post type. Singular and lowercase like: "product", "event".
 
@@ -12,8 +10,9 @@
 
 - `columns` (array) - Order of columns shown in admin panel. [Read more](Table-Columns).
 
-- `supports` (array) - Add various functionality to the Post Type. Available values are:  
-    - **comments**  
+- `supports` (array) - Add various functionality to the Post Type. Available values are:
+
+    - **comments**
     - **revisions**  
     - **page-attributes** - make CPT behaves like page (parent/child, can use template)
     - **rest-api** - allow API call to this post type, enable editing via Jetpack too
@@ -23,7 +22,7 @@
 
 ## Example
 
-Create a product post type
+Create "PRODUCT" post type
 
 ```php
 H::register_post_type('product' , array(
