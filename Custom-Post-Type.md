@@ -1,23 +1,20 @@
     H::register_post_type( $name, [$args] )
 
-`$name` (string) - Unique name of the post type. Singular and lowercase like: "product", "event".
+`$name` (string) - Unique name of the post type. Example: "product", "event".
 
-`$args` (array) - *Optional* - Available arguments are:
+`$args` (array - optional) - Available arguments are:
 
-- `icon` (string) - Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/).
+- **icon** (string) - Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/) - Default: dashicons-admin-post
 
-- `slug` (string) - The URL base of this CPT.
+- **slug** (string) - The URL base of this CPT - Default: derived from `$name`.
 
-- `columns` (array) - Order of columns shown in admin panel. [Read more](Table-Columns).
-
-- `supports` (array) - Add various functionality to the Post Type. Available values are:
+- **supports** (array) - Add various functionality to the CPT. Available values are:
 
     - **comments**
-    - **revisions**  
-    - **page-attributes** - make CPT behaves like page (parent/child, can use template)
-    - **rest-api** - allow API call to this post type, enable editing via Jetpack too
-    - **jetpack-sitemap** - list these CPT in Jetpack's sitemap  
-    - **hidden** - No single page view
+    - **revisions**
+    - **page-attributes** - Set behavior to be like Page (parent/child, can use template).
+    - **rest-api** - Allow CPT to be accessed by REST API. Enable editing via Jetpack too.
+    - **hidden** - Remove single page view.
 
 
 ## Example
@@ -25,13 +22,11 @@
 Create "PRODUCT" post type
 
 ```php
-H::register_post_type('product' , array(
+H::register_post_type('product' , [
   'icon' => 'dashicons-cart',
-  'columns' => array('thumbnail', 'title', 'price^', 'date'),
-  'supports' => array('comments', 'revisions')
-) );
+  'slug' => 'p',
+  'supports' => ['comments', 'revisions']
+] );
 ```
 
 ![Edje WordPress - Product Custom Post Type](http://cdn.setyono.net/edjewp/cpt-product.jpg)
-
-**Note**: In the picture above, we also added "Brand" custom taxonomy. [Read more](Custom-Taxonomy)
