@@ -10,7 +10,7 @@
 
 - **menu_position** (int) - The position in Sidebar - Default is 30 (below Comments).
 
-- **supports** (array) - Add various functionality to the CPT. Available values are:
+- **supports** (array) - Additional feature. Available values are:
 
     - **comments**
     - **revisions**
