@@ -1,54 +1,39 @@
-    H::register_taxonomy( $post_type, $args )
+    H::register_taxonomy( $name, [$args] )
 
-## Parameters
+`$name` (string) - Unique name of the Taxonomy. Example: "brand", "city". Don't use these [reserved name](https://codex.wordpress.org/Reserved_Terms).
 
-`$post_type` (string) - Attached to which post type
+`$args` (array - optional) - Available arguments are:
 
-`$args` (string/array) - Taxonomy name or Array of arguments:
+- **post_type** (string) - Default is "post".
 
-- `name` (string) - Unique name for the taxonomy. Singular and lowercase.
+- **label** (string) - Custom diplay name in admin panel. Default is derived from `$name`.
 
-- `label` (string) - Text shown in admin panel. Singular and Titleize.
+- **slug** (string) - Base URL for taxonomy page, cannot be the same as existing post type. Default is the same as `$name`.
 
-- `slug` (string) - *Optional* - Base URL for taxonomy page, cannot be the same as existing post type. (Default: same as name)
-
-- `supports` (array) - *Optional* - Additional feature, available args are:
+- **supports** (array) - Additional feature. Available values are:
 
     - `rest-api` - allow API call to this taxonomy
+
+> **IMPORTANT**: Every time you add / change taxonomy, visit "Settings > Permalink" in WP Admin to clear the cache.
 
 ## Example
 
 Registering "BRAND" taxonomy to "PRODUCT" post type:
 
-**SIMPLE**
-
 ```php
-H::register_taxonomy('product', 'brand');
+H::register_taxonomy( 'brand', [
+  'post_type' => 'product'
+] );
 ```
 
-**ADVANCED** - Label and slug can be different from name
+![Edje WordPress - Custom Taxonomy](http://cdn.setyono.net/wp-lib/register-tax.jpg)
+
+If you want custom label and slug:
 
 ```php
-H::register_taxonomy('product' , array(
-  'name' => 'brand',
-  'label' => 'Product Brand',
+H::register_taxonomy('brand' , array(
+  'post_type' => 'product',
+  'label' => 'The Brand',
   'slug' => 'b'
-) );
-```
-
-**Note**: After this, you need to visit "Settings > Permalink" in WP Admin to refresh the URL.
-
-![Edje WordPress - Product Custom Post Type](http://cdn.setyono.net/edjewp/cpt-product.jpg)
-
------
-
-**ADVANCED** - Allow API Call to this taxonomy
-
-```php
-H::register_taxonomy('product' , array(
-  'name' => 'brand',
-  'label' => 'Product Brand',
-  'slug' => 'b',
-  'supports' => array('rest-api')
 ) );
 ```
