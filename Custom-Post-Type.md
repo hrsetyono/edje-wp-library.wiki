@@ -8,6 +8,8 @@
 
 - **slug** (string) - The URL base of this CPT - Default: derived from `$name`.
 
+- **menu_position** (int) - The position in Sidebar - Default: 30 (below Comments).
+
 - **supports** (array) - Add various functionality to the CPT. Available values are:
 
     - **comments**
@@ -29,4 +31,4 @@ H::register_post_type('product' , [
 ] );
 ```
 
-![Edje WordPress - Product Custom Post Type](http://cdn.setyono.net/edjewp/cpt-product.jpg)
+![Edje WordPress - Product Custom Post Type](https://cdn.setyono.net/wp-lib/register-cpt.jpg)
