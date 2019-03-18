@@ -4,11 +4,11 @@
 
 `$args` (array - optional) - Available arguments are:
 
-- **icon** (string) - Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/) - Default: dashicons-admin-post
+- **icon** (string) - Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/) - Default is "dashicons-admin-post".
 
-- **slug** (string) - The URL base of this CPT - Default: derived from `$name`.
+- **slug** (string) - The URL base of this CPT - Default is derived from `$name`.
 
-- **menu_position** (int) - The position in Sidebar - Default: 30 (below Comments).
+- **menu_position** (int) - The position in Sidebar - Default is 30 (below Comments).
 
 - **supports** (array) - Add various functionality to the CPT. Available values are:
 
