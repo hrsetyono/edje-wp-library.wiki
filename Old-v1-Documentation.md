@@ -2,8 +2,10 @@
 
 1. [Custom Post Type](#custom-post-type)
 1. [Custom Taxonomy](#custom-taxonomy)
+1. [Theme Customizer](#theme-customizer)
+1. [Shortcodes](#shortcodes)
 
-# Custom Post Type
+# 1. Custom Post Type
 
     H::register_post_type( $name, [$args] )
 
@@ -45,7 +47,7 @@ H::register_post_type('product' , array(
 
 ----
 
-# Custom Taxonomy
+# 2. Custom Taxonomy
 
     H::register_taxonomy( $post_type, $args )
 
@@ -104,7 +106,7 @@ H::register_taxonomy('product' , array(
 
 -----
 
-# Theme Customizer
+# 3. Theme Customizer
 
 *(Since 0.7.0)*
 
@@ -305,7 +307,7 @@ If the setting name is array notation like `my[phone_no]`, the ID is `my_phone_n
 
 -----
 
-# Shortcodes
+# 4. Shortcodes
 
 ## Responsive Grid
 
