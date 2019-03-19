@@ -1,3 +1,15 @@
+## 2.0.0
+
+- Renamed to "edje-wp-library".
+- Removed all `_run.php` and combined them into one file in index.
+- Added Composer JSON to make this plugin available in Packagist.
+
+- [Post Type] Removed "columns" argument. Use `H::add_column` and `H::override_columns` instead.
+- [Post Type] Added "menu_position" argument. Default is 30 which is below Comments.
+- [Taxonomy] Changed first parameter to Taxonomy's name instead of post type. Post type is declared in arguments as `post_type`.
+- [SEO] Removed all SEO functions except the conditional to disable Jetpack when Yoast / SEO Framework is installed.
+- 
+
 ## 1.0.1
 
 - [Sharing] Removed the Jetpack Sharing CSS, now can be found in Edje Theme.
