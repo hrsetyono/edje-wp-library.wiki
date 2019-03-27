@@ -1,8 +1,8 @@
     H::register_post_type( $name, [$args] )
 
-`$name` (string) - Unique name of the post type. Example: "product", "event". Don't use these [reserved name](https://codex.wordpress.org/Function_Reference/register_post_type#Reserved_Post_Types).
+**$name** (string) - Unique name of the post type. Example: "product", "event". Don't use these [reserved name](https://codex.wordpress.org/Function_Reference/register_post_type#Reserved_Post_Types).
 
-`$args` (array - optional) - Available arguments are:
+**$args** (array - optional) - Available arguments are:
 
 - **icon** (string) - Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/) - Default is "dashicons-admin-post".
 
