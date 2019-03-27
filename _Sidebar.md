@@ -3,7 +3,7 @@
 1. [Custom Post Type](Custom-Post-Type)
 1. [Custom Taxonomy](Custom-Taxonomy)
 1. [Theme Customizer](Customizer)
-1. [Shortcodes](Shortcodes)
+1. [Custom Shortcodes](Custom-Shortcodes)
 
 **OTHER**
 
