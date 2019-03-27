@@ -181,7 +181,7 @@ echo $setting['background_color'];
 
 ## Adding Shortcut
 
-![](http://cdn.setyono.net/edjewp/cust-sample-pencil.jpg)
+![](https://cdn.setyono.net/edjewp/cust-sample-pencil.jpg)
 
 In Customizer Preview, you can add that Pencil icon. If you click it, it will automatically open the section where that setting is located.
 
