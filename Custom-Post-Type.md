@@ -16,7 +16,8 @@
     - **revisions**
     - **page-attributes** - Set behavior to be like Page (parent/child, can use template).
     - **rest-api** - Allow CPT to be accessed by REST API. Enable editing via Jetpack too.
-    - **hidden** - Remove single page view.
+    - **no-archive** - Remove all posts view.
+    - **no-single** - Remove single page view.
 
 
 ## Example
