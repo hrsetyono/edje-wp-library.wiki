@@ -11,7 +11,6 @@
 1. [Menu Sidebar](Menu-Sidebar)
 1. [Table Columns](Table-Columns)
 1. [Timber / Twig Extension](Timber-Twig-Extension)
-1. [SEO Title and Description tag](SEO-Helper)
 1. [What we Modified](What-We-Modified)
 
 **WEB PUSH** (NEW!!)
