@@ -26,7 +26,7 @@ H::register_taxonomy( 'brand', [
 ] );
 ```
 
-![Edje WordPress - Custom Taxonomy](http://cdn.setyono.net/wp-lib/register-tax.jpg)
+![Edje WordPress - Custom Taxonomy](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/register-tax.jpg)
 
 If you want custom label and slug:
 
