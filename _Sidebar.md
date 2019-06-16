@@ -11,8 +11,3 @@
 1. [Table Columns](Table-Columns)
 1. [Timber / Twig Extension](Timber-Twig-Extension)
 1. [What we Modified](What-We-Modified)
-
-**WEB PUSH** (NEW!!)
-
-1. [Installation](Web-Push)
-1. [Sending Push Message](Sending-Push-Message)
