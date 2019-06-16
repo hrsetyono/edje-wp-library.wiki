@@ -61,13 +61,13 @@ Notice the caret (^) symbol at the example above? We provide many configurations
 1. **Icon Header** - Replace column name with Icon [available here](https://developer.wordpress.org/resource/dashicons/#laptop). Example: `price #dashicons-tag`.
 1. **Positioning** - Place the new column at the right-side of this column. Only available for `H::add_column()`. Example: `price >title`.
 
-![Edje WordPress - Icon on Column](http://cdn.setyono.net/edjewp/cpt-column-icon.jpg)
+![Edje WordPress - Icon on Column](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/column-icon.jpg)
 
 ## Advanced Examples
 
 Let's say we have "discount" custom field stored as percentage. We want to show the final price and how much you save:
 
-![Edje WordPress - Complex Column](http://cdn.setyono.net/edjewp/cpt-column.jpg)
+![Edje WordPress - Complex Column](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/column.jpg)
 
 ```php
 H::override_columns( 'product', array(
