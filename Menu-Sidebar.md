@@ -51,7 +51,7 @@ H::add_menu('Home', array(
 ));
 ```
 
-![Edje WordPress - Customize Admin Menu Sidebar](http://cdn.setyono.net/edjewp/menu-fully-custom.jpg)
+![Edje WordPress - Customize Admin Menu Sidebar](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/menu-fully-custom.jpg)
 
 ## Add Admin Submenu
 
@@ -74,7 +74,7 @@ H::add_submenu('Pages', array(
 ))
 ```
 
-![Edje WordPress - Customize Admin Submenu](http://cdn.setyono.net/edjewp/menu-add-submenu.jpg)
+![Edje WordPress - Customize Admin Submenu](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/menu-add-submenu.jpg)
 
 ## Add Admin Menu Counter
 
@@ -102,4 +102,4 @@ function count_draft_posts() {
 }
 ```
 
-![Edje WordPress - Add Number counter on Admin Menu](http://cdn.setyono.net/edjewp/menu-counter.jpg)
+![Edje WordPress - Add Number counter on Admin Menu](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/menu-counter.jpg)
