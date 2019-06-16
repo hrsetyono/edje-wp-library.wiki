@@ -1,8 +1,6 @@
-*(Since 0.7.0)*
+**Customizer** can be accessed from Appearance > Customize. 
 
-**Customizer** can be accessed from Appearance > Customize. If you have worked on this before, you know how complex it is.
-
-With WP Edje, we simplify it big time.
+If you have worked on this before, you know how complex it is. We tried our best simplifying it.
 
 **TABLE OF CONTENTS**
 
@@ -45,7 +43,7 @@ function my_customize_register( $wp_customize ) {
 
 The code above will create new Section called "Header". Then it puts three new settings as shown in the screenshot below.
 
-![Edje Customize Example](http://cdn.setyono.net/edjewp/cust-sample-header.jpg)
+![Edje Customize Example](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/cust-sample-header.jpg)
 
 -----
 
@@ -181,7 +179,7 @@ echo $setting['background_color'];
 
 ## Adding Shortcut
 
-![](https://cdn.setyono.net/edjewp/cust-sample-pencil.jpg)
+![](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/cust-sample-pencil.jpg)
 
 In Customizer Preview, you can add that Pencil icon. If you click it, it will automatically open the section where that setting is located.
 
