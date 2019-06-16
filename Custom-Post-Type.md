@@ -31,4 +31,4 @@ H::register_post_type('product' , [
 ] );
 ```
 
-![Edje WordPress - Product Custom Post Type](https://cdn.setyono.net/wp-lib/register-cpt.jpg)
+![Edje WordPress - Product Custom Post Type](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/register-cpt.jpg)
