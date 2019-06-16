@@ -27,71 +27,82 @@ H::register_block( $slug, [$args] )
   Default: `"dashicons-admin-post"`
 
   We recommend using SVG from [Material Icons](https://material.io/tools/icons/?style=outline). Download the file, open with notepad, then paste the content here enclosed with single quote.  
-  
-## Filter
-
-```
-apply_filters( "h/block_value/$slug", $block );
-```
-
-**$block** (object) - Current block data that you can modify
 
 -----
 
-## How to
+## How to Use
 
-### 1. Register the block via code
+1. Register the block via code
+
+    ```php
+    // functions.php
+
+    add_action( 'acf/init', 'my_create_blocks' );
+
+    function my_create_blocks() {
+      H::register_block( 'sample' );
+    }
+    ```
+
+1. Create ACF Fields and set Rules to Block
+
+    ![](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/acf-block-fields.jpg)
+
+    **IMPORTANT!**
+
+    We made modification on how the ACF fields are displayed. It's now on a Grid with 12 columns.  
+
+    The **Width** attribute is used to represent Column Size and accepts number between 1-12.  
+
+    So if you need 50% width, set the width to "6".
+
+1. Create template file in your theme.
+
+    - If Timber is installed, template is placed in **views/acf-blocks/$slug.twig**.
+
+      ```twig
+      <section class="acf-block-sample alignwide">
+        <h2>{{ block.title }}</h2>
+        <img src="{{ block.image.url }}" alt="{{ block.image.alt }}">
+        {{ block.content }}
+      </section>
+      ```
+
+    - If no Timber, template is placed in **acf-blocks/$slug.php**.
+
+      ```html
+      <section class="acf-block-sample alignwide">
+        <h2><?php echo $block->title; ?></h2>
+        <img src="<?php $block->image['url']; ?>" alt="<?php $block->image['alt']; ?>">
+        <?php echo $block->content; ?>
+      </section>
+      ```
+
+1. Done! Go test the new Block
+
+    Create a new Post or Page and add the new block. You should get something like this:
+
+    ![](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/acf-block-sample.jpg)
+
+-----
+
+## Hooks
+
+### 1. Modify Block data before being passed to template
 
 ```php
-// functions.php
-
-add_action( 'acf/init', 'my_create_blocks' );
-
-function my_create_blocks() {
-  H::register_block( 'sample' );
-}
+apply_filters( "h/block_value/$slug", $block );
 ```
 
-### 2. Create ACF Fields and set Rules to Block
+- **$block** (array) - All fields data in that block.
 
-![](https://cdn.pixelstudio.id/wp-lib/acf-block-fields.jpg)
+**EXAMPLE**
 
-**IMPORTANT!**
+```php
+add_filter( 'h/block_value/sample', function( $block ) {
 
-We made modification on how the ACF fields are displayed. It's now on a Grid with 12 columns.  
+  // Do something...
 
-The **Width** attribute is used to represent Column Size and accepts number between 1-12.  
-
-So if you need 50% width, set the width to "6".
-
-### 3. Create template file in your theme
-
-If Timber is installed, template is placed in **views/acf-blocks/$slug.twig**.
-
-```twig
-{# views/acf-blocks/sample.twig #}
-
-<section class="acf-block-sample alignwide">
-  <h2>{{ block.title }}</h2>
-  <img src="{{ block.image.url }}" alt="{{ block.image.alt }}">
-  {{ block.content }}
-</section>
+  return $block;
+} );
 ```
-
-If no Timber, template is placed in **acf-blocks/$slug.php**.
-
-```html
-<!-- acf-blocks/sample.php -->
-
-<section class="acf-block-sample alignwide">
-  <h2><?php echo $block->title; ?></h2>
-  <img src="<?php $block->image['url']; ?>" alt="<?php $block->image['alt']; ?>">
-  <?php echo $block->content; ?>
-</section>
-```
-
-### 4. Done! Go test the new Block
-
-Create a new Post or Page and add the new block. You should get something like this:
-
-![](https://cdn.pixelstudio.id/wp-lib/acf-block-sample.jpg)
