@@ -61,7 +61,7 @@ H::register_block( $slug, [$args] )
     - If Timber is installed, template is placed in **views/acf-blocks/$slug.twig**.
 
       ```twig
-      <section class="acf-block-sample alignwide">
+      <section class="acf-block-sample align{{ block.align }}">
         <h2>{{ title }}</h2>
         <img src="{{ image.url }}" alt="{{ image.alt }}">
         {{ content }}
@@ -71,7 +71,7 @@ H::register_block( $slug, [$args] )
     - If no Timber, template is placed in **acf-blocks/$slug.php** and all fields are stored in `$block` object.
 
       ```html
-      <section class="acf-block-sample alignwide">
+      <section class="acf-block-sample align<?php echo $block->block['align']; ?>">
         <h2><?php echo $block->title; ?></h2>
         <img src="<?php $block->image['url']; ?>" alt="<?php $block->image['alt']; ?>">
         <?php echo $block->content; ?>
