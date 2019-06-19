@@ -62,13 +62,13 @@ H::register_block( $slug, [$args] )
 
       ```twig
       <section class="acf-block-sample alignwide">
-        <h2>{{ block.title }}</h2>
-        <img src="{{ block.image.url }}" alt="{{ block.image.alt }}">
-        {{ block.content }}
+        <h2>{{ title }}</h2>
+        <img src="{{ image.url }}" alt="{{ image.alt }}">
+        {{ content }}
       </section>
       ```
 
-    - If no Timber, template is placed in **acf-blocks/$slug.php**.
+    - If no Timber, template is placed in **acf-blocks/$slug.php** and all fields are stored in `$block` object.
 
       ```html
       <section class="acf-block-sample alignwide">
