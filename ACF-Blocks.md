@@ -58,7 +58,7 @@ H::register_block( $slug, [$args] )
 
 1. Create template file in your theme.
 
-    - If Timber is installed, template is placed in **views/acf-blocks/$slug.twig**.
+    - If Timber is installed, it will use the template in **views/acf-blocks/$slug.twig**.
 
       ```twig
       <section class="acf-block-sample align{{ block.align }}">
@@ -68,7 +68,7 @@ H::register_block( $slug, [$args] )
       </section>
       ```
 
-    - If no Timber, template is placed in **acf-blocks/$slug.php** and all fields are stored in `$block` object.
+    - If Timber isn't installed, it will use the template in **acf-blocks/$slug.php**. All fields are stored in `$block` object.
 
       ```html
       <section class="acf-block-sample align<?php echo $block->block['align']; ?>">
