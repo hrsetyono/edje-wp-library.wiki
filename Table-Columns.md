@@ -30,17 +30,6 @@ Add a column in the Post / CPT listing table.
 
 ## Examples
 
-Normally, you set this when registering new Post Type like seen below:
-
-```php
-H::register_post_type( 'product' , array(
-  'icon' => 'dashicons-cart',
-  'columns' => array( 'thumbnail', 'title', 'price^', 'date' )
-) );
-```
-
-But you can also do it separately:
-
 ```php
 H::override_columns( 'product', array(
   'thumbnail', 'title', 'price^', 'date'
