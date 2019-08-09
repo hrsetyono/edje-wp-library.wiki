@@ -23,37 +23,30 @@ add_action( 'rest_api_init', 'my_rest_api_init' );
 function my_rest_api_init() {
   global $h_api_namespace;
 
-  $h_api_namespace = 'my/v1';                                  // #1
-  H::register_GET_route( '/sample-get/:id', 'my_sample_get' ); // #2
+  $h_api_namespace = 'my/v1'; // all routes registered below will use this namespace
+
+  H::register_GET_route( '/sample-get/:id', 'my_sample_get' ); // your endpoint is https://your-site.com/wp-json/my/v1/sample-get/:id
   H::register_POST_route( '/sample-post/:id', 'my_sample_post' );
 
-  $h_api_namespace = 'my/v2';                                  // #3
+  $h_api_namespace = 'my/v2'; // change namespace
   H::register_GET_route( '/sample-get/:id', 'my_sample_get_v2' );
 }
 ```
 
-Explanation:
-
-1. Assign API namespace. All the routes registered below will use this namespace.
-
-2. Register a new endpoint at `https://your-site.com/wp-json/my/v1/sample-get/:id`.  
-  
-    The colon notation (`:id`) means it's a flexible spot that you can access in the callback.
-
-3. Example of changing namespace.
+The colon notation (`:id`) is a parameter that you can use in the callback.
 
 Then, implement the callback functions:
 
 ```php
 function my_sample_get( $params ) {
   $id = $params['id'];
-  // do something...
+  // ...
   return $id;
 }
 
 function my_sample_post( $request ) {
   $params = $request->get_params(); // get the posted data
-  // do something...
+  // ...
   return $params;
 }
 ```
@@ -61,8 +54,35 @@ function my_sample_post( $request ) {
 ## API Request
 
 ```
-H::GET( $url, $params )
-H::POST( $url, $data )
+H::GET( $url, <$params> )
+H::POST( $url, <$params> )
 ```
 
-The `$url` can be a relative path if you have defined the base url in API_URL constant
+**PARAMETERS**
+
+- **$url** (string) - Full URL or relative path (see example below)
+
+- **$params** (array, optional) - Extra data
+
+**EXAMPLE**
+
+```php
+$result = H::GET( 'https://your-site.com/wp-json/wp/v1/sample-get/322' );
+```
+
+If most of your endpoints are from the same site, define a constant called API_URL. Now you can pass in only the relative path
+
+```php
+// wp-config.php
+...
+define( 'API_URL', 'https://your-site.com/wp-json/wp/v1' );
+```
+
+```php
+$result = H::GET( '/sample-get/322' );
+
+H::POST( '/sample-post/322', [
+  'name' => 'hrsetyono',
+  'website' => 'pixelstudio.id'
+] );
+```
