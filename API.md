@@ -1,3 +1,5 @@
+> Since 3.3.0
+
 ## Register New API Endpoint
 
 Must be used within `rest_api_init` action.
