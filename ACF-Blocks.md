@@ -1,7 +1,7 @@
 > **Since**: 3.0.0  
 > **Require**: ACF Pro 5.8
 
-Register custom block using ACF. Must be used within `acf_init` action.
+Register custom block using ACF. Must be used within `acf/init` action.
 
 ```
 H::register_block( $slug, [$args] )
