@@ -43,13 +43,17 @@ Then, implement the callback functions:
 function my_sample_get( $params ) {
   $id = $params['id'];
   // ...
-  return $id;
+
+  $response = [ 'message' => 'Success' ];
+  return $response;
 }
 
 function my_sample_post( $request ) {
   $params = $request->get_params(); // get the posted data
   // ...
-  return $params;
+
+  $response = [ 'message' => 'Success' ];
+  return $response;
 }
 ```
 
