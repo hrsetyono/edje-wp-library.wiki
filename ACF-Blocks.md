@@ -14,7 +14,7 @@ H::register_block( $slug, [$args] )
 
 **$args** (array / optional ) - Available arguments are:
 
-- **title** (string) - Block's name.  
+- **name** (string) - Block's name.  
   Default: `$slug` with first letter capitalized.
 
 - **description** (string) - Block's description. Displayed in editor's sidebar.  
@@ -26,83 +26,94 @@ H::register_block( $slug, [$args] )
 - **icon** (string) - Either [Dashicons](https://developer.wordpress.org/resource/dashicons) or raw SVG markup.  
   Default: `"dashicons-admin-post"`
 
-  We recommend using SVG from [Material Icons](https://material.io/tools/icons/?style=outline). Download the file, open with notepad, then paste the content here enclosed with single quote.  
+    We recommend using SVG from [Material Icons](https://material.io/tools/icons/?style=outline). Download the file, open with notepad, then paste the content here enclosed with single quote.  
 
------
+- **context_filter** (function) - Modify the block's value before being rendered. [Read more](https://github.com/hrsetyono/edje-wp-library/wiki/ACF-Blocks/_edit#modifying-context-data)
+
 
 ## How to Use
 
-1. Register the block via code
+### 1. Register the block via code
 
-    ```php
-    // functions.php
+```php
+// functions.php
 
-    add_action( 'acf/init', 'my_create_blocks' );
+add_action( 'acf/init', 'my_create_blocks' );
 
-    function my_create_blocks() {
-      H::register_block( 'sample' );
-    }
-    ```
+function my_create_blocks() {
+  H::register_block( 'sample', [
+    'description' => 'Sample block created with ACF and Edje',
+  ] );
+}
+```
 
-1. Create ACF Fields and set Rules to Block
+### 2. Create ACF Fields
 
-    ![](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/acf-block-fields.jpg)
+Set the rules to Block > is equal to > your block's name
 
-    **IMPORTANT!**
+![](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/acf-block-fields.jpg)
 
-    We made modification on how the ACF fields are displayed. It's now on a Grid with 12 columns.  
+**IMPORTANT!**
 
-    The **Width** attribute is used to represent Column Size and accepts number between 1-12.  
+We made modification on how the ACF fields are displayed. It's now on a Grid with 10 columns.
 
-    So if you need 50% width, set the width to "6".
+If you put the field's width to 50%, it will become 5 columns, 55% will be rounded down to 5 columns too.
 
-1. Create template file in your theme.
+### 3. Create Template
 
-    - If Timber is installed, it will use the template in **views/acf-blocks/$slug.twig**.
+**WITH TIMBER**
 
-      ```twig
-      <section class="acf-block-sample align{{ block.align }}">
-        <h2>{{ title }}</h2>
-        <img src="{{ image.url }}" alt="{{ image.alt }}">
-        {{ content }}
-      </section>
-      ```
+It will look for the template in **views/acf-blocks/$slug.twig**.
 
-    - If Timber isn't installed, it will use the template in **acf-blocks/$slug.php**. All fields are stored in `$block` object.
+All ACF fields are directly accessible. There's also `block` variable that contains the block's name and alignment.
 
-      ```html
-      <section class="acf-block-sample align<?php echo $block->block['align']; ?>">
-        <h2><?php echo $block->title; ?></h2>
-        <img src="<?php $block->image['url']; ?>" alt="<?php $block->image['alt']; ?>">
-        <?php echo $block->content; ?>
-      </section>
-      ```
+```twig
+<section class="acf-block-sample align{{ block.align }}">
+  <h2>{{ title }}</h2>
+  <img src="{{ image.url }}" alt="{{ image.alt }}">
+  {{ content }}
+</section>
+```
 
-1. Done! Go test the new Block
+**WITHOUT TIMBER (Pure PHP)**
 
-    Create a new Post or Page and add the new block. You should get something like this:
+It will look for the template in **acf-blocks/$slug.php**.
 
-    ![](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/acf-block-sample.jpg)
+All ACF fields are stored in `$block` object.
+
+```php
+<section class="acf-block-sample align<?php echo $block->block['align']; ?>">
+  <h2><?php echo $block->title; ?></h2>
+  <img src="<?php $block->image['url']; ?>" alt="<?php $block->image['alt']; ?>">
+  <?php echo $block->content; ?>
+</section>
+```
+
+### 4. Done! Go test it
+
+Create a new Post or Page and add the new block. You should get something like this:
+
+![](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/acf-block-sample.jpg)
 
 -----
 
-## Hooks
+## Modifying Context Data
 
-### 1. Modify Block data before being passed to template
+You can modify the template's data by using the argument `context_filter` when registering a new block.
 
-```php
-apply_filters( "h/block_value/$slug", $block );
-```
-
-- **$block** (array) - All fields data in that block.
-
-**EXAMPLE**
+The example below is based on the above ACF Fields.
 
 ```php
-add_filter( 'h/block_value/sample', function( $block ) {
+H::register_block( 'sample', [
+  'description' => 'Sample block created with ACF and Edje',
+  'context_filter' => function( $context ) {
+    $context['title'] = ucwords( $context['title'] ) // make sure first letter capitalized
+   
+    $context['extra_data'] = 'Lorem ipsum dolor sit amet'; // add new variable
 
-  // Do something...
-
-  return $block;
-} );
+    return $context;
+  }
+] );
 ```
+
+Now the `title` variable has been modified and a new variable `extra_data` can be used:
