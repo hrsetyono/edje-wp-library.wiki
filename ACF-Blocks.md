@@ -9,10 +9,9 @@ H::register_block( $slug, [$args] )
 
 **$slug** (string) - The block's unique identifier.
 
-- The name of the Template file should match this slug.
 - All lower-case and use dash (-) instead of space.  
 
-**$args** (array / optional ) - Available arguments are:
+**$args** (array / optional) - Available arguments are:
 
 - **name** (string) - Block's name.  
   Default: `$slug` with first letter capitalized.
