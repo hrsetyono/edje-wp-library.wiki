@@ -1,34 +1,70 @@
-    H::override_columns( $post_type, $list );
+```
+H::override_columns( $post_type, $columns );
 
-Override columns in the Post / CPT listing table.
+H::add_column( $post_type, $column );
+```
 
-    H::add_column( $post_type, $arg );
+`override_columns` - Override all columns with your list.
 
-Add a column in the Post / CPT listing table.
+`add_column` - Append one column to the current table.
 
 ## Parameters
 
-**OVERRIDE COLUMNS**
+**`$post_type`** (string) - Post type's slug.
 
-`$post_type` (string) - Post type's slug.
+**`$columns` / `$column`** (array) - Column arguments.
 
-`$list` (array) - List of column names, it can contain:
+- **`slug`** (string) - The column's ID.
 
-- Native WP keywords: `title`, `author`, `date`, `thumbnail`, `content`, and `comments`.
-- Taxonomy slug or ACF Custom Fields.
-- Key-value pair. Key is the column name and Value is a callback that returns the output.
+- **`name`** (string / optional) - The shown label.
 
-**ADD COLUMN**
+    Default: capitalized version of the slug.
 
-`$post_type` (string)
+- **`content`** (function / optional) - Return the column's content. Parameters: `($post, $custom_fields)`.
 
-`$arg` (string / array) - A column name or configuration for the column. The parameters are:
+    Default: If your `slug` is one of the [Reserved slugs](#reserved-column-slugs), it will automatically return that content. Otherwise, you have to add this argument.
 
-- `name` (string)
-- `content` (function) - Callback that returns the output.
+- **`sortable`** (boolean / optional) - Enable sorting, can only be alphabetically or numerically.
 
+    Default: false
+
+- **`icon`** (string / optional) - Replace the label with icon. Use the icon name from [dashicons](https://developer.wordpress.org/resource/dashicons/).
+
+    Default: empty
+
+- **`position_before`** (string / optional) - *Only for H:add_columns()* - Where to append the column.
+
+    Default: 'date' (before Published Date)
+
+- **`position_after`** (string / optional) - *Only for H:add_columns()* - Where to prepend the column.
+
+    Default: empty
+
+
+## Reserved Column Slugs
+
+Using one of the reserved slug means the content is automatically populated. They are:
+
+1. Built-in Columns
+
+    - `title` - Post's title with edit, quick edit, etc links
+    - `author`
+    - `thumbnail` - Featured image 75x75 size
+    - `content`
+    - `comments`
+    - `date` - Published date
+
+2. Taxonomy Slug like `category`.
+
+    - List all terms in comma-separated string.
+
+3. ACF Custom Field
 
 ## Examples
+
+You added 2 ACF Fields called `start_date` and `end_date`. You want to show this in 1 column
+
+```
 
 ```php
 H::override_columns( 'product', array(
