@@ -1,45 +1,70 @@
+# Add Column
+
 ```
-H::override_columns( $post_type, $columns );
-
-H::add_column( $post_type, $column );
+H::add_column( $post_type, $column_slug, $column_args );
 ```
 
-`override_columns` - Override all columns with your list.
+Append one column to the current table.
 
-`add_column` - Append one column to the current table.
+**PARAMETERS**
 
-## Parameters
+**`$post_type`** (string) - In which post table to append this column.
 
-**`$post_type`** (string) - Post type's slug.
+**`$column_slug`** (string) - The column's ID.
 
-**`$columns` / `$column`** (array) - Column arguments.
+**`$column_args`** (array / optional) - The column's configuration. You can ignore this param if your `slug` is one of the [Reserved slugs](#reserved-column-slugs). Everything will be automatically populated.
 
-- **`slug`** (string) - The column's ID.
-
-- **`name`** (string / optional) - The shown label.
+- **`name`** (string) - The shown label.
 
     Default: capitalized version of the slug.
 
-- **`content`** (function / optional) - Return the column's content. Parameters: `($post, $custom_fields)`.
+- **`content`** (function) - Return the column's content. Parameters: `($post, $custom_fields)`.
 
-    Default: If your `slug` is one of the [Reserved slugs](#reserved-column-slugs), it will automatically return that content. Otherwise, you have to add this argument.
+    `$custom_fields` is gained from `get_post_custom()`.
 
-- **`sortable`** (boolean / optional) - Enable sorting, can only be alphabetically or numerically.
+- **`sortable`** (boolean) - Enable sorting, can only be alphabetically or numerically.
 
     Default: false
 
-- **`icon`** (string / optional) - Replace the label with icon. Use the icon name from [dashicons](https://developer.wordpress.org/resource/dashicons/).
+- **`icon`** (string) - Replace the label with icon. Use the icon name from [dashicons](https://developer.wordpress.org/resource/dashicons/).
 
     Default: empty
 
-- **`position_before`** (string / optional) - *Only for H:add_columns()* - Where to append the column.
+    ![Edje WordPress - Icon on Column](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/column-icon.jpg)
+
+- **`position_before`** (string) - Where to append the column.
 
     Default: 'date' (before Published Date)
 
-- **`position_after`** (string / optional) - *Only for H:add_columns()* - Where to prepend the column.
+- **`position_after`** (string) - Where to prepend the column.
 
     Default: empty
 
+
+## Example 1 - Add One Column
+
+You have 2 ACF Fields called `start_date` and `end_date`. You want to print with the format: "10 Apr - 15 Apr 2020".
+
+```php
+H::add_column( 'post', 'start-end-date', [
+  'name' => 'Start / End Date',
+  'position_after' => 'categories',
+  'content' => 'column_start_end_date'
+] );
+
+function column_start_end_date( $post, $fields ) {
+  if( !isset( $fields['start_date'] ) ) {
+    return '-';
+  }
+
+  $start_date = DateTime::createFromFormat( 'Ymd', $fields['start_date'][0] );
+  $end_date = DateTime::createFromFormat( 'Ymd', $fields['end_date'][0] );
+
+  return $start_date->format( 'd M' ) . ' - ' . $end_date->format( 'd M Y' );
+}
+```
+
+-----
 
 ## Reserved Column Slugs
 
@@ -60,46 +85,46 @@ Using one of the reserved slug means the content is automatically populated. The
 
 3. ACF Custom Field
 
-## Examples
+------
 
-You added 2 ACF Fields called `start_date` and `end_date`. You want to show this in 1 column
+# Override Columns
 
 ```
-
-```php
-H::override_columns( 'product', array(
-  'thumbnail', 'title', 'price^', 'date'
-) );
+H::override_columns( $post_type, $columns );
 ```
 
-If you only want to append a column:
+Override all the table columns with your list.
 
-```php
-H::add_column( 'product', 'price^' );
-```
+**PARAMETER**
 
-## Special Symbols
+**`$post_type`** (string)
 
-Notice the caret (^) symbol at the example above? We provide many configurations done by using symbols. They are:
+**`$columns`** (array) - Collection of column's arguments. Same list as above, but don't use `position_before` and `position_after`.
 
-1. **Sortable** - Add caret (^) at the end of the column name. Example: `price^`.
-1. **Icon Header** - Replace column name with Icon [available here](https://developer.wordpress.org/resource/dashicons/#laptop). Example: `price #dashicons-tag`.
-1. **Positioning** - Place the new column at the right-side of this column. Only available for `H::add_column()`. Example: `price >title`.
+## Example 2
 
-![Edje WordPress - Icon on Column](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/column-icon.jpg)
+In our Product post type, we have `price` and `discount_percent` custom field.
 
-## Advanced Examples
+We want to have a table with these columns:
 
-Let's say we have "discount" custom field stored as percentage. We want to show the final price and how much you save:
+1. Product Thumbnail
+1. Title
+1. Price
+1. Discount % and how much you save
+1. Published Date
 
 ![Edje WordPress - Complex Column](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/column.jpg)
 
 ```php
-H::override_columns( 'product', array(
-  'thumbnail',
-  'title',
-  'Discount' => 'show_discounted_price',
-  'date',
+H::override_columns( 'product', [
+  'thumbnail' => [], // 'thumbnail' is a reserved slug, so no args needed.
+  'title' => [], 
+  'price' => [],     // 'price' is also reserved since it's the exact name of our ACF Field.
+  'discount' => [
+    'name' => 'Discount',
+    'content' => 'show_discounted_price'
+  ]
+  'date' => [],
 ) );
 
 function show_discounted_price( $post, $fields ) { 
@@ -112,18 +137,3 @@ function show_discounted_price( $post, $fields ) {
   return $discount . '% Discount - You save ' . $saving;
 }
 ```
-
-If you only want to append a column:
-
-```php
-H::add_column( 'product', array(
-  'name' => 'Discount',
-  'content' => 'show_discounted_price',
-) );
-```
-
-**PARAMETERS for Callback**
-
-`$post` (WP_Post) - The Post data. 
-
-`$fields` (array) - All custom fields gained from `get_post_custom()`. Weirdly, the values are inside array, so you need to call the first index with `[0]` just like example above.
