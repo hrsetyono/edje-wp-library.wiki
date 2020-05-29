@@ -1,1 +1,0 @@
-Check the Sidebar for more guides
