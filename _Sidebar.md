@@ -2,8 +2,6 @@
 
 1. [Custom Post Type](Custom-Post-Type)
 1. [Custom Taxonomy](Custom-Taxonomy)
-1. [Theme Customizer](Theme-Customizer)
-1. [ACF Blocks](ACF-Blocks)
 
 **COMMENT**
 
