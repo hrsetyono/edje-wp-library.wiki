@@ -4,7 +4,11 @@
 1. [Custom Taxonomy](Custom-Taxonomy)
 1. [Theme Customizer](Theme-Customizer)
 1. [ACF Blocks](ACF-Blocks)
-1. [API](API)
+
+**COMMENT**
+
+1. [Markdown Editor](Comment-–-Markdown-Editor)
+1. [Reply Notification](Comment-–-Reply-Notification)
 
 **OTHER**
 
