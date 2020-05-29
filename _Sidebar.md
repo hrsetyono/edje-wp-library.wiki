@@ -1,7 +1,12 @@
-**CORE FEATURES**
+**POST TYPE**
 
 1. [Custom Post Type](Custom-Post-Type)
 1. [Custom Taxonomy](Custom-Taxonomy)
+
+**GUTENBERG**
+
+1. [Functions & Filters](Gutenberg-–-Functions-&-Filters)
+1. [FAQ Block](Gutenberg-–-FAQ-Block)
 
 **COMMENT**
 
