@@ -79,6 +79,33 @@ default:
 ]
 ```
 
+**EXAMPLE**
+
+We want to enable `jetpack/slideshow`, so we need to remove it from the array:
+
+```php
+add_filter( 'h_disallowed_blocks', 'my_disallowed_blocks' );
+
+function my_disallowed_blocks( $blocks ) {
+  $i = array_search( 'jetpack/slideshow', $blocks );
+  array_splice( $blocks, $i, 1 );
+  return $blocks;
+}
+```
+
+**EXAMPLE 2**
+
+We want to disable `jetpack/star-rating`, simply add it to the array:
+
+```php
+add_filter( 'h_disallowed_blocks', 'my_disallowed_blocks' );
+
+function my_disallowed_blocks( $blocks ) {
+  $blocks[] = 'jetpack/star-rating';
+  return $blocks;
+}
+```
+
 ## Modification to Core
 
 Enabled wide alignment on these blocks:
