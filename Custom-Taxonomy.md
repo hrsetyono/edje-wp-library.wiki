@@ -27,7 +27,7 @@ H::register_taxonomy( 'brand', 'product' );
 **CHANGE LABEL & SLUG**
 
 ```php
-H::register_taxonomy('brand', 'product, [
+H::register_taxonomy('brand', 'product', [
   'label' => 'The Brand',
   'slug' => 'b'
 ] );
