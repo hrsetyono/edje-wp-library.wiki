@@ -1,10 +1,10 @@
-    H::register_post_type( $name, [$args] )
+    H::register_post_type( $post_type, [$args] )
 
-**$name** (string) - Unique name of the post type. Example: "product", "event". Don't use these [reserved name](https://codex.wordpress.org/Function_Reference/register_post_type#Reserved_Post_Types).
+**$post_type** (string) - Unique name of the post type. Example: "product", "event". Don't use these [reserved name](https://codex.wordpress.org/Function_Reference/register_post_type#Reserved_Post_Types).
 
 **$args** (array - optional) - Available arguments are:
 
-- **icon** (string) - Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/) - Default is "dashicons-admin-post".
+- **menu_icon** (string) - Icon names are listed [here](https://developer.wordpress.org/resource/dashicons/) - Default is "dashicons-admin-post".
 
 - **slug** (string) - The URL base of this CPT - Default is derived from `$name`.
 
@@ -25,7 +25,7 @@ Create "PRODUCT" post type
 
 ```php
 H::register_post_type('product' , [
-  'icon' => 'dashicons-cart',
+  'menu_icon' => 'dashicons-cart',
   'slug' => 'p',
   'supports' => ['comments', 'revisions']
 ] );
