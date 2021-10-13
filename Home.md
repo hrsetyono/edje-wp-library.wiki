@@ -1,3 +1,5 @@
+# Edje WordPress Library
+
 ![Edje Wordpress](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/logo.jpg)
 
 This plugin contains features that we keep using in our client's website. They are:
@@ -6,7 +8,6 @@ This plugin contains features that we keep using in our client's website. They a
 1. [Icon Block](#icon-block)
 1. [Comment Editor](#comment-editor)
 1. [Header and Footer Code](#header-and-footer-code)
-1. [Header and Footer Widgets](#header-and-footer-widgets)
 1. [Other Features](#other-features)
 
 **Requirement**: PHP 7.3 and WordPress 5.5.
@@ -54,6 +55,8 @@ Features:
 
 ## Comment Editor
 
+[Read full documentation »](https://github.com/hrsetyono/edje-wp-library/wiki/Comment-%E2%80%93-Editor-&-Reply-Notification)
+
 ![Edje WordPress - Comment Markdown](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/comment-md-editor.jpg)
 
 Enable a Markdown editor in the comment form.
@@ -72,7 +75,11 @@ Features:
 
 ## Header and Footer Code
 
-## Header and Footer Widgets
+![Edje WordPress - Customizer Head Footer](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/customizer-head-footer.jpg)
+
+We added a new section in the Customizer to insert raw HTML code inside `wp_head()` and `wp_footer()`.
+
+This is useful for Analytics code from Google or Facebook.
 
 ## Other Features
 
