@@ -1,5 +1,3 @@
-# Edje WordPress Library
-
 ![Edje Wordpress](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/logo.jpg)
 
 This plugin contains features that we keep using in our client's website. They are:
