@@ -3,7 +3,7 @@
 Enable it by adding this theme support:
 
 ```php
-add_theme_support( 'h-faq-block' );
+add_theme_support( 'h-faq-block-v2' );
 ```
 
 ## Features
