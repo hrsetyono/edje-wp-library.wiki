@@ -1,6 +1,25 @@
+## Editor
+
+![Edje WordPress - Comment Markdown](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/comment-md-editor.jpg)
+
+Enable a Markdown editor in the comment form.
+
+It requires this theme support:
+
+```php
+add_theme_support( 'h-comment-editor' );
+```
+
+Features:
+
+- Saved in database as Markdown and compiled before rendered.
+- General keyboard shortcut like bold (CTRL+B), italic (CTRL+I), undo (CTRL+Z)
+
+## Follow-up Notification
+
 ![Edje WordPress - Comment Notification](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/comment-reply-checkbox.jpg)
 
-It will add a checkbox under the Comment Form. If it's checked, the `comment_karma` will be set to 1 and any reply will also be sent as an email to that commenter.
+It will add a checkbox under the Comment Form. If it's checked, the `comment_karma` will be set to 1 and he will be notified whenever someone reply to him.
 
 ## Customization
 
@@ -8,7 +27,7 @@ It will add a checkbox under the Comment Form. If it's checked, the `comment_kar
 apply_filters( 'h_reply_email_settings', array $settings );
 ```
 
-**PARAMETERS**
+**SETTINGS PARAMETERS**
 
 **`label`** (string) - The checkbox label.  
 
