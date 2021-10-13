@@ -1,6 +1,8 @@
-![Edje WordPress - Comment Markdown](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/gutenberg-faq-block2.jpg)
+![Edje WordPress - Comment Markdown](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/gutenberg-faq-block-v2.jpg)
 
-Enable it by adding this theme support:
+Create a question where you can click to show the answer.
+
+It requires this theme support:
 
 ```php
 add_theme_support( 'h-faq-block-v2' );
@@ -16,21 +18,23 @@ add_theme_support( 'h-faq-block-v2' );
 
 1. **Modern Markup** - It uses `<details>` element and the color chosen is applied as CSS Variable.
 
-    ```html
-    <details class="wp-block-h-faq" style="--textColor:#ffffff; --bgColor:#197d62">
-      <summary class="wp-block-h-faq__question">The question</summary>
-      <div class="wp-block-h-faq__answer">
-        <p>The answer</p>
-        <p>...</p>
-      </div>
-    </details>
-    ```
+## Markup
+
+```html
+<details class="wp-block-h-faq" style="--textColor:#ffffff; --bgColor:#197d62">
+  <summary class="wp-block-h-faq__question">The question</summary>
+  <div class="wp-block-h-faq__answer">
+    <p>The answer</p>
+    <p>...</p>
+  </div>
+</details>
+```
 
 ## Styling
 
 This plugin doesn't come with the front-end CSS. If you want a similar style with the admin one, here you go:
 
-SASS Format:
+### SASS Format
 
 ```sass
 .wp-block-h-faq
@@ -87,7 +91,7 @@ SASS Format:
     margin-top: 1rem
 ```
 
-CSS Format
+### CSS Format
 
 ```css
 .wp-block-h-faq {
