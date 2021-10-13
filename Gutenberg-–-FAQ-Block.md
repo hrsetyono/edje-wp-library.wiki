@@ -17,9 +17,9 @@ add_theme_support( 'h-faq-block-v2' );
 1. **Modern Markup** - It uses `<details>` element and the color chosen is applied as CSS Variable.
 
     ```html
-    <details class="wp-block-h-faq" style="--faqTitleColor:#ffffff; --faqTitleBg:#197d62">
-      <summary class="h-faq-question">The question</summary>
-      <div class="h-faq-answer">
+    <details class="wp-block-h-faq" style="--textColor:#ffffff; --bgColor:#197d62">
+      <summary class="wp-block-h-faq__question">The question</summary>
+      <div class="wp-block-h-faq__answer">
         <p>The answer</p>
         <p>...</p>
       </div>
@@ -34,22 +34,22 @@ SASS Format:
 
 ```sass
 .wp-block-h-faq
-  --faqTitleBg: #e5e5e5
-  --faqTitleColor: inherit
+  --bgColor: #e5e5e5
+  --textColor: var(--text, #191e23)
 
-  border: 2px solid var(--faqTitleBg)
+  border: 2px solid var(--bgColor)
   border-radius: 4px
 
-.h-faq-question
-  display: flex
-  align-items: center
-
+.wp-block-h-faq__question
+  position: relative
   cursor: pointer
-  padding: 0.75rem 1rem
-  background-color: var(--faqTitleBg)
-  font-size: 18px
-  color: var(--faqTitleColor)
-  line-height: 1
+  padding: 0.75rem 1rem 0.75rem 2rem
+  margin: -1px
+  background-color: var(--bgColor)
+
+  font-size: 20px
+  color: var(--textColor)
+  line-height: 1.25
 
   transition: all .25s ease-in-out
 
@@ -61,12 +61,17 @@ SASS Format:
 
   &::-webkit-details-marker
     display: none
+  &::marker
+    display: none
+    font-size: 0
 
   &::before
     content: "+"
+    position: absolute
+    left: 0.75rem
     display: inline-block
     margin-right: 0.75rem
-    font-family: Consolas,SFMono-Regular,Liberation Mono,Menlo,Courier,monospace
+    font-family: monospace
 
     [open] &
       content: "-"
@@ -75,7 +80,7 @@ SASS Format:
     opacity: 1
 
 
-.h-faq-answer
+.wp-block-h-faq__answer
   padding: 1rem 1.5rem
 
   p + p
@@ -86,50 +91,56 @@ CSS Format
 
 ```css
 .wp-block-h-faq {
-  --faqTitleBg: #e5e5e5;
-  --faqTitleColor: inherit;
-  border: 2px solid var(--faqTitleBg);
+  --bgColor: #e5e5e5;
+  --textColor: var(--text, #191e23);
+  border: 2px solid var(--bgColor);
   border-radius: 4px;
 }
 
-.h-faq-question {
-  display: flex;
-  align-items: center;
+.wp-block-h-faq__question {
+  position: relative;
   cursor: pointer;
-  padding: 0.75rem 1rem;
-  background-color: var(--faqTitleBg);
-  font-size: 18px;
-  color: var(--faqTitleColor);
-  line-height: 1;
+  padding: 0.75rem 1rem 0.75rem 2rem;
+  margin: -1px;
+  background-color: var(--bgColor);
+  font-size: 20px;
+  color: var(--textColor);
+  line-height: 1.25;
   transition: all 0.25s ease-in-out;
 }
-.h-faq-question:hover {
+.wp-block-h-faq__question:hover {
   opacity: 0.8;
 }
-.h-faq-question:active {
+.wp-block-h-faq__question:active {
   transition: none;
   transform: translateY(1px);
 }
-.h-faq-question::-webkit-details-marker {
+.wp-block-h-faq__question::-webkit-details-marker {
   display: none;
 }
-.h-faq-question::before {
+.wp-block-h-faq__question::marker {
+  display: none;
+  font-size: 0;
+}
+.wp-block-h-faq__question::before {
   content: "+";
+  position: absolute;
+  left: 0.75rem;
   display: inline-block;
   margin-right: 0.75rem;
-  font-family: Consolas, SFMono-Regular, Liberation Mono, Menlo, Courier, monospace;
+  font-family: monospace;
 }
-[open] .h-faq-question::before {
+[open] .wp-block-h-faq__question::before {
   content: "-";
 }
-[open] .h-faq-question {
+[open] .wp-block-h-faq__question {
   opacity: 1;
 }
 
-.h-faq-answer {
+.wp-block-h-faq__answer {
   padding: 1rem 1.5rem;
 }
-.h-faq-answer p + p {
+.wp-block-h-faq__answer p + p {
   margin-top: 1rem;
 }
 ```
