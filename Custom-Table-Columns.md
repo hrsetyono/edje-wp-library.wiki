@@ -116,7 +116,7 @@ We want to have a table with these columns:
 ![Edje WordPress - Complex Column](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/column.jpg)
 
 ```php
-H::override_columns( 'product', [
+H::override_columns('product', [
   'thumbnail' => [], // 'thumbnail' is a reserved slug, so no args needed.
   'title' => [], 
   'price' => [],     // 'price' is also reserved since it's the exact name of our ACF Field.
@@ -125,7 +125,7 @@ H::override_columns( 'product', [
     'content' => 'show_discounted_price'
   ]
   'date' => [],
-) );
+]);
 
 function show_discounted_price( $post, $fields ) { 
   $discount = isset( $fields['discount'] ) ? $fields['discount'][0] : null;
