@@ -2,11 +2,7 @@
 
 Create a question where you can click to show the answer.
 
-It requires this theme support:
-
-```php
-add_theme_support( 'h-faq-block-v2' );
-```
+⚠️ Requires: Theme Support `h-faq-block-v2`
 
 ## Features
 
