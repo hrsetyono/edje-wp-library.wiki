@@ -1,14 +1,12 @@
 ![Edje WordPress - Widget Builder](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/widget-builder.jpg)
 
+Use classic widgets to create Header and Footer. Much easier and simpler than using the new Full Site Editor.
+
 ⚠️ Requires: ACF Pro and Theme Support `h-widget-builder-v2`
 
-> **Why not use the new Full Site Editor?**
-> 
-> Classic Widget is much simpler and easier to use. We don't want confuse clients any further.
-> 
-> Moreover, we want to avoid the headache of branching styles for a block in Body or in Header / Footer.
+## Features
 
-We created these 8 widget areas:
+Eight widget areas:
 
 - Header
 - Subheader
@@ -19,7 +17,7 @@ We created these 8 widget areas:
 - Footer Bottom
 - **Offcanvas** - Area outside the body that will appear when you click "Offcanvas Toggle" widget
 
-We also added these custom widgets:
+Custom widgets that when combined with the native widgets, should cover most use cases:
 
 - **Buttons** - create one or more buttons
 - **Logo** - insert the logo and link it to the Homepage.
