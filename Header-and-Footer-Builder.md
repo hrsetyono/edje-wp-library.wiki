@@ -25,7 +25,7 @@ Custom widgets that when combined with the native widgets, should cover most use
 - **Recent Posts** - show the latest X posts.
 - **Socials** - create social media or address links.
 - **Separator** (named `-----`) - split the area.
-- **Dark Mode Toggle** - toggle between light or dark mode. Requires theme support `h-dark-toggle`.
+- **Dark Mode Toggle** - toggle between light or dark mode. Requires theme support 'h-dark-mode'. [More Detail »](https://github.com/hrsetyono/edje-wp-library/wiki/Dark-Mode)
 
 ## Rendering the Widgets
 
