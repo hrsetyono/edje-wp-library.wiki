@@ -39,3 +39,12 @@ If you're not using our Header Builder, simply render it with WordPress built-in
 ```php
 wp_nav_menu([ 'menu' => 'Main Menu' ]);
 ```
+
+## Styles and Scripts
+
+This plugin doesn't provide any frontend CSS or JS because it's intended to be used alongside [Edje Theme](https://github.com/hrsetyono/edje-wp-theme).
+
+If you want to use another theme, refer to these CSS files:
+
+- [_menu.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_menu.sass)
+- [_menu-mega.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_menu-mega.sass)
