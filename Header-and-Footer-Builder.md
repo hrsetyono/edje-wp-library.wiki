@@ -1,15 +1,12 @@
 ![Edje WordPress - Widget Builder](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/widget-builder.jpg)
 
+⚠️ Requires: ACF Pro and Theme Support `h-widget-builder-v2`
+
 > **Why not use the new Full Site Editor?**
 > 
 > Classic Widget is much simpler and easier to use. We don't want confuse clients any further.
 > 
 > Moreover, we want to avoid the headache of branching styles for a block in Body or in Header / Footer.
-
-⚠️ Requirements: 
-
-- ACF Pro
-- Theme Support `h-widget-builder-v2`
 
 We created these 8 widget areas:
 
