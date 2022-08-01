@@ -53,6 +53,64 @@ Header is a special case where we need to count the columns, so use this special
 <?php H::dynamic_header('header-mobile'); ?>
 ```
 
+### Widget Styles
+
+For a sample styling, refers to these CSS files in [Edje Theme](https://github.com/hrsetyono/edje-wp-theme):
+
+- [_header-footer.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_header-footer.sass)
+- [_widgets.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_widgets.sass)
+
+### Widget Scripts
+
+We only need script to toggle Offcanvas.
+
+```js
+const myOffcanvas= {
+  init() {
+    this.toggle();
+    this.close();
+    this.preventClose();
+  },
+
+  /**
+   * Open or close the offcanvas menu
+   */
+  toggle() {
+    const $menuLinks = document.querySelectorAll('[href="#menu"]');
+    $menuLinks.forEach(($link) => {
+      $link.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        document.querySelector('body').classList.toggle('has-active-offcanvas');
+      });
+    });
+  },
+
+  /**
+   * Close offcanvas when clicking outside it
+   */
+  close() {
+    document.addEventListener('click', () => {
+      document.querySelector('body').classList.remove('has-active-offcanvas');
+    });
+  },
+
+  preventClose() {
+    const $offcanvas = document.querySelector('.offcanvas');
+
+    if ($offcanvas) {
+      $offcanvas.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+    }
+  },
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  myOffcanvas.init();
+});
+```
+
 ## Dark Mode
 
 Dark Toggle widget requires the theme support `h-dark-toggle`.
@@ -159,7 +217,7 @@ html[lang]
       height: calc(var(--width) * 0.7)
 ```
 
-### Dark Mode JavaScript
+### Dark Mode Scripts
 
 ```js
 const myDarkMode = {
