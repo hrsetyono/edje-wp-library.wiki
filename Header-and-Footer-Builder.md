@@ -13,7 +13,7 @@ Eight widget areas:
 - Header (Mobile)
 - Subheader (Mobile)
 - Footer Top
-- Footer Middle
+- Footer Mid
 - Footer Bottom
 - **Offcanvas** - Area outside the body that will appear when you click "Offcanvas Toggle" widget
 
@@ -40,7 +40,7 @@ For Footer and Offcanvas, use the native `dynamic_sidebar()`:
 
 <footer class="main-footer">
   <?php dynamic_sidebar('footer-top'); ?>
-  <?php dynamic_sidebar('footer-middle'); ?>
+  <?php dynamic_sidebar('footer-mid'); ?>
   <?php dynamic_sidebar('footer-bottom'); ?>
 </footer>
 ```
