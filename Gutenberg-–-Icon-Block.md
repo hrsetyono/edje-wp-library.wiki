@@ -1,12 +1,8 @@
 ![Edje WordPress - Icon Block](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/gutenberg-icon-block.jpg)
 
-Create a box with SVG icon and description.
+Create a block with SVG icon and description.
 
-It requires this theme support:
-
-```php
-add_theme_support( 'h-icon-block' );
-```
+⚠️ Requires: Theme Support `h-icon-block`
 
 ## Features
 
