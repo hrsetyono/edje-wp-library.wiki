@@ -27,7 +27,7 @@ Custom widgets that when combined with the native widgets, should cover most use
 - **Separator** (named `-----`) - split the area.
 - **Dark Mode Toggle** - toggle between light or dark mode. Requires theme support 'h-dark-mode'. [More Detail »](https://github.com/hrsetyono/edje-wp-library/wiki/Dark-Mode)
 
-## Rendering the Widgets
+## How to Render
 
 For Footer and Offcanvas, use the native `dynamic_sidebar()`:
 
