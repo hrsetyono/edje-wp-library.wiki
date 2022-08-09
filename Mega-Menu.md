@@ -44,45 +44,4 @@ wp_nav_menu([ 'menu' => 'Main Menu' ]);
 
 This plugin doesn't provide any frontend CSS or JS because it's intended to be used alongside [Edje Theme](https://github.com/hrsetyono/edje-wp-theme).
 
-If you want to use another theme, refer to these CSS files:
-
-- [_header-footer.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_header-footer.sass)
-- [_menu.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_menu.sass)
-- [_menu-mega.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_menu-mega.sass)
-- [_widgets.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_widgets.sass)
-
-That CSS is intended to be used in Widget areas. If written manually, the markup looks like this:
-
-```html
-<header class="header-widgets header">
-  <div class="widget-row">
-    <ul class="widget-column">
-      <li class="widget">
-        <?php wp_nav_menu('main-menu'); ?>
-      </li>
-    </ul>
-
-    <!-- Aligned right -->
-    <ul class="widget-column">
-      <li class="widget">
-        <a class="button" href="/contact"> Contact Us </a>
-      </li>
-    </ul>
-  </div>
-</header>
-
-<aside class="offcanvas">
-  <div class="widget-row">
-    <ul class="widget-column">
-      <li class="widget">
-        <?php wp_nav_menu('side-menu'); ?>
-      </li>
-    </ul>
-  </div>
-</aside>
-```
-
-Offcanvas is a hidden section that will appear when toggled using anchor with `href="#menu"`. Use this JS that handles both Offcanvas and Menu:
-
-- [app.js](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/js/app.js)
-- [_mega-menu.js](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/js/_mega-menu.js)
+If you want to use another theme, refer to these CSS, JS, and HTML markup: https://gist.github.com/hrsetyono/a2483b8e52297f08d92747b0ca2e0f26
