@@ -49,6 +49,7 @@ If you want to use another theme, refer to these CSS files:
 - [_header-footer.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_header-footer.sass)
 - [_menu.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_menu.sass)
 - [_menu-mega.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_menu-mega.sass)
+- [_widgets.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_widgets.sass)
 
 That CSS is intended to be used in Widget areas. If written manually, the markup looks like this:
 
