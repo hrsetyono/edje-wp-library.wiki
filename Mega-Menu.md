@@ -50,7 +50,29 @@ If you want to use another theme, refer to these CSS files:
 - [_menu.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_menu.sass)
 - [_menu-mega.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_menu-mega.sass)
 
-If you check `_menu.sass`, you will notice that we separate the styles for menu in Header, Footer, and Offcanvas. Feel free to change the wrapper class into whatever you use.
+That CSS is intended to be used in Widget areas. If written manually, the markup looks like this:
+
+```html
+<header class="header-widgets header">
+  <div class="widget-row">
+    <ul class="widget-column">
+      <li class="widget">
+        <?php wp_nav_menu('main-menu'); ?>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<aside class="offcanvas">
+  <div class="widget-row">
+    <ul class="widget-column">
+      <li class="widget">
+        <?php wp_nav_menu('side-menu'); ?>
+      </li>
+    </ul>
+  </div>
+</aside>
+```
 
 Offcanvas is a hidden section that will appear when toggled using anchor with `href="#menu"`. Use this JS that handles both Offcanvas and Menu:
 
