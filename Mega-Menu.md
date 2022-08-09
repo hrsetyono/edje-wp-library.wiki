@@ -46,5 +46,13 @@ This plugin doesn't provide any frontend CSS or JS because it's intended to be u
 
 If you want to use another theme, refer to these CSS files:
 
+- [_header-footer.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_header-footer.sass)
 - [_menu.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_menu.sass)
 - [_menu-mega.sass](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/css/components/_menu-mega.sass)
+
+If you check `_menu.sass`, you will notice that we separate the styles for menu in Header, Footer, and Offcanvas. Feel free to change the wrapper class into whatever you use.
+
+Offcanvas is a hidden section that will appear when toggled using anchor with `href="#menu"`. Use this JS that handles both Offcanvas and Menu:
+
+- [app.js](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/js/app.js)
+- [_mega-menu.js](https://github.com/hrsetyono/edje-wp-theme/blob/master/assets/js/_mega-menu.js)
