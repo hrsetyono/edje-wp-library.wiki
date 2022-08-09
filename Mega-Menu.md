@@ -60,6 +60,13 @@ That CSS is intended to be used in Widget areas. If written manually, the markup
         <?php wp_nav_menu('main-menu'); ?>
       </li>
     </ul>
+
+    <!-- Aligned right -->
+    <ul class="widget-column">
+      <li class="widget">
+        <a class="button" href="/contact"> Contact Us </a>
+      </li>
+    </ul>
   </div>
 </header>
 
