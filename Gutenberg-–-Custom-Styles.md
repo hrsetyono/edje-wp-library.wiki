@@ -27,3 +27,7 @@ We have added these styles to Core blocks:
     The Header becomes opaque again when its sticky position is reached. This means you need a Subheader or add a top margin on the Header.
 
     ![](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/styles-cover-below-header.jpg)
+
+- `core/quote` - **Timeline** - Create a timeline with story on the left, right, or center.
+
+    ![](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/styles-quote-timeline.jpg)
