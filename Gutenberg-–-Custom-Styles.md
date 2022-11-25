@@ -20,6 +20,10 @@ We have added these styles to Core blocks:
 
     ![](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/styles-thumbnails-gallery.jpg)
 
+- `core/gallery` - **Slider** - Turn each row of the Gallery into slides.
+
+    ![](https://raw.github.com/hrsetyono/cdn/master/edje-wp-library/styles-gallery-slider.jpg)
+
 - `core/cover` - **Below Header** - If used as the first block, the Header will become transparent and overlayed above the Cover.
 
     This will add `h-has-cover-below-header` class to the body.
